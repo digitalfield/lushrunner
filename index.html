@@ -196,9 +196,6 @@ body:has(#pad:not([hidden])) #stick{opacity:0}
 #talk,#sit{max-width:45%;white-space:normal}
 }
 #rainStop{display:block;width:100%;background:#176168;color:#ffebaf;padding:13px;font:17px Georgia;text-transform:none;letter-spacing:0}
-#gear{display:flex;gap:7px;margin:6px 0}
-#gear button{flex:1;margin:0;padding:11px 4px;border-color:#a9edd7;background:#196567;color:#fff4cd;font:16px Georgia;letter-spacing:.02em;text-transform:none}
-#gear button:hover:not(:disabled){background:#248078}
 #touchLook,#mobileHelp{display:none}
 #nearby{display:contents}
 @media(pointer:coarse){
@@ -245,10 +242,10 @@ body:has(#pad:not([hidden])) #stick{opacity:0}
  #market #counterName{grid-row:2;margin:0}
  #market #serving{grid-row:3 / 5;max-height:39vh}
  #market #special{grid-row:5;margin:0 auto;font-size:14px}
- #market #purse,#market #trade,#market #prices,#market #gear,#market #leaveShop{grid-column:2;margin:0}
+ #market #purse,#market #trade,#market #prices,#market #leaveShop{grid-column:2;margin:0}
  #market #purse{grid-row:1}
- #market #gear{grid-row:2}
- #market #trade{grid-row:3}
+
+ #market #trade{grid-row:2 / 4}
  #market #prices{grid-row:4}
  #market #leaveShop{grid-row:5}
  #market button{min-height:42px;padding:7px}
@@ -269,14 +266,14 @@ body:has(#pad:not([hidden])) #stick{opacity:0}
 <div id="screenNote" role="status" hidden></div><nav id="tools"><button id="full" title="Fullscreen (F)" aria-label="Toggle fullscreen">⛶</button><button id="auto" hidden aria-label="Toggle guided run" title="Guided run (G)">➤</button><button id="sound" aria-label="Toggle sound"><span id="musicCaption">Play music</span><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"><path d="M3 10V14M7 6V18M12 3V21M17 8V16M21 10V14"/><path id="slash" d="M2 2L22 22" opacity="0"/></svg></button><button id="menu" aria-label="Menu" title="Menu">☰</button></nav>
 <section id="atlas" hidden role="dialog" aria-label="Wayside guide"><div class="sheet">
 <b>Beyond the arches</b><h2>Wayside guide</h2>
-<p>Choose a destination or steer to explore. Plant seeds off the trail. At a lake, cast and reel when the float glows. Sell fish at any stall. Return to the arch to resume the story.</p>
+<p>Follow the diamonds to play three chimes, water flowers or release a lantern. Each completed activity earns two coins. Plant seeds off the trail. At a lake, cast and reel when the float glows. Sell fish at any stall. Return to the arch to resume the story.</p>
 <div id="record"></div><button id="rainStop" hidden></button><div id="districts"></div><button id="toTrail" class="go">Return to arch</button> <button id="roam">Roam freely</button> <button id="closeAtlas">Close</button>
 </div></section>
 <section id="market" hidden role="dialog" aria-label="Food market"><div class="sheet">
 <b id="host"></b><h2 id="counterName"></h2>
 <canvas id="serving" width="800" height="320" aria-label="The vendor and the traveller at the counter"></canvas>
 <p id="special" aria-live="polite"></p><div id="purse"></div>
-<div id="gear" hidden><button id="coatSale" hidden></button><button id="hatSale" hidden></button></div><div id="trade"><button id="sellCoin">1 fish → 2 coins</button><button id="sellBar">3 fish → 1 gold</button></div><div id="prices">
+<div id="trade"><button id="sellCoin">1 fish → 2 coins</button><button id="sellBar">3 fish → 1 gold</button></div><div id="prices">
 <button id="buy0"><span id="dish0"></span><small>1 coin</small></button>
 <button id="buy1"><span id="dish1"></span><small>3 coins</small></button>
 <button id="buy2"><span id="dish2"></span><small>1 gold bar</small></button>
@@ -542,7 +539,7 @@ function interaction(){
  stroke(white,31,px,py,shoulderX,shoulderY);
  stroke(white,15,shoulderX,shoulderY,hx,hy);
  oval(white,hx,hy,16,20,angle);
- g.save();g.translate(px,py);g.rotate(angle);g.scale(112,112);raincoat(0,true,PI*.67);heart();g.restore();
+ g.save();g.translate(px,py);g.rotate(angle);g.scale(112,112);heart();g.restore();
  stroke('#ffefa8',14,shoulderX+3,shoulderY,(shoulderX+handX)*.5+12,(handY+shoulderY)*.5+14,handX,handY);
  oval(white,handX,handY,8);
  if(!r)return;
@@ -671,12 +668,12 @@ function caravan(u,w,k,p,riding,portraitView=false){
   limb([off,body,0],[off+tilt,body+.504,lean],.154,.193,(foodLight().power?foodLight().body:'#fff9d0'));
   limb([off+tilt,body+.524,lean],[off+tilt,body+.739,lean],.078,.067,(foodLight().power?foodLight().body:'#fffbd9'));
   ball(off+tilt,body+.826,lean,.143,(foodLight().power?foodLight().body:'#fffef4'),.173);
-  // Keep the hood on the projected head when leaning into a turn on a mount.
+  // Align the heart glow with the rider’s torso.
   const centre=pt(off,body,0),head=pt(off+tilt,body+.826,lean);
   const hx=head[0]-centre[0],hy=centre[1]-head[1];
   pieces.push([-4,()=>{
    g.save();g.translate(centre[0],centre[1]);g.rotate(atan2(hx,hy));
-   g.scale(head[3],hypot(hx,hy)/.826);raincoat(0,true,angle);heart();g.restore()
+   g.scale(head[3],hypot(hx,hy)/.826);heart();g.restore()
   }])
  }else if(!portraitView){
   glow(0,-neck-.71,.34,'#ffcd6699');
@@ -1078,6 +1075,9 @@ function gather(){
  if(item.bar){gold++;reward='+1 gold bar';pickup(true)}
  else{coins++;reward='+1 coin';pickup(false)}
  }
+ if(!auto&&!lift&&!task&&!activity&&!climb)for(const o of trailPlan.games){
+  if(!o.kind&&abs(o.b-z)<1.25&&gap(o)<1.21)finishMarker(o)
+ }
  collectKeeps();wallet();
  label('flash',reward);$('flash').style.opacity=clamp(burst*2)
 }
@@ -1372,7 +1372,7 @@ function recital(u,w,k){
  }
  line(0,-hip,sway,-hip-.48,.321,foodLight().power?foodLight().body:'#fffad0');line(sway,-hip-.51,sway,-hip-.78,.124);
  oval('#fffef4',sway,-hip-.836,.14,.168,.076*sin(a.time*2));
- g.save();g.translate(sway,-hip);raincoat(0,rest,orbit-a.turn);heart();g.restore();
+ g.save();g.translate(sway,-hip);heart();g.restore();
  if(!rest){g.save();g.globalAlpha*=b;glow(0,-hip-.33,1.09,'#fff7b7ce');
   for(let j=0;j<19;j++){
    let q=(j*.37+a.time*.39)%1;oval('#fff6be',.79*sin(j*12+q*2.5),-.6-q*1.9,.021*(1-q))
@@ -1423,7 +1423,7 @@ for(const m of markets){
 }
 // Balances are distinct from lifetime progress. Old saves start with no purchases.
 let roaming=false,spent=0,barsUsed=0,meals=0,bonusCoins=0,visited=0,route=null,shop=null,nearShop=null,sale=null,shopAge=0;
-function balance(){return coins+bonusCoins+garden.income-spent}
+function balance(){return coins+bonusCoins+garden.income+2*chapterCount()-spent}
 function wallet(){
  label('coins',balance());label('gold',gold+garden.bars-barsUsed);
  label('purse',balance()+' coins   ·   '+(gold+garden.bars-barsUsed)+' gold   ·   '+garden.fish+' fish')
@@ -1431,7 +1431,9 @@ function wallet(){
 function restoreMarkets(d={}){resetGarden(d);
  spent=barsUsed=meals=bonusCoins=0;visited=(d.visitedMarkets||0)&255;
  caches.forEach((o,i)=>{o.taken=d.bonus?.[i]===true;if(o.taken)bonusCoins++});
- if(Number.isSafeInteger(d.spent))spent=clamp(d.spent,0,coins+bonusCoins+garden.income);
+ // Old purchases were counted in spent. New saves omit the flags, so this runs only on legacy balances.
+ const refund=(d.skyState?.owned===true?3:0)+(d.skyState?.hatOwned===true?2:0);
+ if(Number.isSafeInteger(d.spent))spent=clamp(d.spent-refund,0,coins+bonusCoins+garden.income+2*chapterCount());
  if(Number.isSafeInteger(d.barsUsed))barsUsed=clamp(d.barsUsed,0,gold+garden.bars);
  if(Number.isSafeInteger(d.meals))meals=clamp(d.meals,0,spent+barsUsed);
  roaming=!!d.roaming;route=(d.destination>=32?skyState.stops.find(o=>o.j===d.destination-32&&prefs.weather):d.destination>=16?lakes[d.destination-16]:destinations[d.destination])||null;nearShop=shop=sale=null;
@@ -1462,7 +1464,7 @@ function openBook(){if(task?.type==='fish')task=null;else if(task)return;
  const stop=localStall();visibility("rainStop",!stop);
  if(stop){
   const btn=$("rainStop");
-  btn.textContent='Walk to Rain Shop  ·  '+Math.round(gap(stop))+' m  ·  Coat & hat';
+  btn.textContent='Walk to Rain Shop  ·  '+Math.round(gap(stop))+' m  ·  Food & fish trade';
   btn.onclick=()=>{route=stop;resetArrow();closeBook();auto=!!route;checkpoint()};
 
  }
@@ -1472,12 +1474,12 @@ function openBook(){if(task?.type==='fish')task=null;else if(task)return;
   let tag=document.createElement('b');tag.textContent=worldNames[m.region]+(visited&(1<<m.i)?'   ·   Visited':'');row.append(tag);
   for(const o of [...destinations.slice(2*m.i,2*m.i+2),lakes[m.i]]){
    const btn=document.createElement('button'),title=document.createElement('span'),distance=document.createElement('small');
-   if(o.lake)btn.className='fishing';title.textContent=o.name;distance.textContent=(o.lake?'Fishing':o.shop?(isWet(o.b)?(climateAt(o.b)==='storm'?'Storm':'Rain')+' · Coat & hat':'Food stall'):'Lookout')+' · '+Math.round(gap(o))+' m';btn.append(title,distance);
+   if(o.lake)btn.className='fishing';title.textContent=o.name;distance.textContent=(o.lake?'Fishing':o.shop?(isWet(o.b)?(climateAt(o.b)==='storm'?'Storm':'Rain')+' · Food & fish trade':'Food stall'):'Lookout')+' · '+Math.round(gap(o))+' m';btn.append(title,distance);
    btn.onclick=()=>{route=o;roaming=true;resetArrow();closeBook();auto=!!route;checkpoint()};row.append(btn)
   }
   list.append(row)
  }
- label('record',garden.trees.length+' trees  ·  '+garden.fish+' fish held  ·  '+garden.caught+' caught  ·  '+badges.filter((_,i)=>garden.badges&(1<<i)).length+'/9 honours\n'+badges.filter((_,i)=>garden.badges&(1<<i)).join(' · '));
+ label('record',chapterCount()+' / 25 trail activities  ·  '+garden.trees.length+' trees  ·  '+garden.fish+' fish held  ·  '+garden.caught+' caught  ·  '+badges.filter((_,i)=>garden.badges&(1<<i)).length+'/9 honours\n'+badges.filter((_,i)=>garden.badges&(1<<i)).join(' · '));
  $('districts').scrollTop=0;$('toTrail').hidden=!gates[level];label('toTrail',gates[level]?'Return to arch · '+Math.round(hypot(gates[level][0]-x,gates[level][1]-z))+' m':'Free roam')
 }
 function closeBook(){
@@ -1493,7 +1495,7 @@ $('roam').onclick=()=>{
 $('toTrail').onclick=()=>{roaming=false;route=null;resetArrow();closeBook();auto=!!gates[level];checkpoint()};
 function visitShop(){
  if(!nearShop||climb||activity||lift>0||passage||mode!=='play')return;
- shop=nearShop.branch?{...markets[nearShop.i],...nearShop,greeting:'Come in out of the rain. Try a coat or a hat, or stay for a warm bite.'}:nearShop;if(!shop.branch)visited|=1<<shop.i;auto=false;route=null;v=sprint=bank=0;clearInput();
+ shop=nearShop.branch?{...markets[nearShop.i],...nearShop,greeting:'Come in out of the rain. Stay for a warm bite.'}:nearShop;if(!shop.branch)visited|=1<<shop.i;auto=false;route=null;v=sprint=bank=0;clearInput();
  mode='market';shopAge=0;sale=null;$('hud').hidden=$('tools').hidden=true;$('market').hidden=false;
  label('counterName',shop.name);label('host',shop.chef+'   ·   '+worldNames[shop.region]);
  label('special',shop.greeting);$('market').style.setProperty('--awning',shop.color);
@@ -1502,7 +1504,7 @@ function visitShop(){
  if(!muted){note(scale[shop.i%4],1,.06);note(scale[4],1.6,.045,.14)}
 }
 function refreshMenu(){
- wallet();coatOffer();
+ wallet();
  for(let i=0;i<3;i++){
   $('buy'+i).disabled=!!sale||(i===2?gold+garden.bars-barsUsed<1:balance()<(i===0?1:3))
  }
@@ -1582,8 +1584,7 @@ function booth(u,w,k,p){
   box('#57313b',-2.39,-4.24,4.78,.23);
   for(let s of [-1,1]){glow(s*2.21,-2.5,.74,'#ffb84aef');oval('#ffdf85',s*2.21,-2.5,.165,.25)}
   glow(0,-4.9,1.37,'#ffc056bf');oval('#193c43',0,-4.8,.862);oval('#ffcf74',0,-4.8,.77);oval('#754637',0,-4.8,.694);
-  if(p.branch){g.save();g.translate(0,-4.67);g.scale(1.88,1.88);hatArt();g.restore()}
-  else dish(1,0,-4.77,.52,p.region)
+  dish(1,0,-4.77,.52,p.region)
  }else if(p.shape===1){
   box('#985043',-1.71,-2.97,3.42,2.98);
   poly('#4e3645',-2.24,-2.49,0,-4.26,2.24,-2.49);
@@ -1657,7 +1658,7 @@ function paintCounter(){
  const receive=smooth01((when-1.39)/.41);
  const px=558-132*hold+receive*hold*(90+26*tuck),py=211-46*hold+receive*hold*(22-67*tuck);
  line((food.power?food.body:'#ffefb3'),19,562,156,498-10*hold+share*47,193+12*share);line((food.power?food.body:'#fffbd6'),17,498-10*hold+share*47,193+12*share,px,py);oval((food.power?food.body:'#fffbe4'),px,py,11);
- g.save();g.translate(583,209);g.scale(117,117);raincoat(0,true,PI*.67);heart();g.restore();
+ g.save();g.translate(583,209);g.scale(117,117);heart();g.restore();
  if(sale){
   if(when<.66){let a=499-184*paid,b=174-34*sin(PI*paid);glow(a,b,47,'#ffe266c7');if(id===2)box('#ffbc32',a-19,b-10,38,20);else oval('#ffcf45',a,b,13);oval('#fff3a9',a-4,b-4,5)}
   if(when<3.12){let size=23-9*smooth01((when-1.83)/.28)-14*smooth01((when-2.76)/.36);dish(id,when<1.39?handX:px,(when<1.39?handY:py)-14,size,region)}
@@ -1819,7 +1820,7 @@ const lakes=['Honeyglass','Bellwater','Willowmere','Cedar Mirror','Stillfern','C
 let garden,task=null,shore=null;
 function resetGarden(d){resetSky(d);
  const p=d.garden||{},num=n=>Number.isSafeInteger(n)&&n>=0?n:0;
- garden={trees:(Array.isArray(p.trees)?p.trees:[]).filter(o=>o&&[o.a,o.b,o.growth].every(Number.isFinite)),
+ garden={bits:Array.from({length:25},(_,i)=>num(p.bits?.[i])&7),trees:(Array.isArray(p.trees)?p.trees:[]).filter(o=>o&&[o.a,o.b,o.growth].every(Number.isFinite)),
  fish:num(p.fish),caught:num(p.caught),income:num(p.income),bars:num(p.bars),food:num(p.food)%25,full:clamp(+p.full||0,0,150),badges:num(p.badges),land:0,pulse:0};
  task=shore=null;visibility('fieldKey',true);visibility('honour',true);honourTime=0
 }
@@ -1864,15 +1865,10 @@ function forecast(key){
  }
  const plan=Array(26).fill('clear'),wet=[];
  function damp(i){wet.push(i);plan[i]='rain'}
- damp(pick([2,3,4]));
- damp(pick([6,7]));
- damp(pick([10,11]));
- damp(pick([13,14]));
- damp(pick([16,18]));
- damp(pick([20,23]));
- // At least two market districts get wet, with a dry stretch between systems.
- plan[pick(wet.slice(0,2))]='storm';
- plan[pick(wet.slice(2,5))]='storm';
+ damp(pick([2,3,4,6,7]));
+ damp(pick([10,11,13,14]));
+ damp(pick([18,20,23]));
+ plan[pick(wet)]='storm';
  plan[pick([1,5,8,9])]='mist';
  plan[pick([15,17,19])]='haze';
  plan[pick([21,22,24])]='flurry';
@@ -1911,7 +1907,7 @@ function localStall(){return isWet(z)?skyState.stops.find(o=>o.j===regionIndex(z
 function resetSky(d){
  fronts=forecast(villageSeed);
  const val=d.skyState||{},f=k=>Number.isFinite(val[k])?clamp(val[k]):0;
- skyState={stops:rainStops(),hatOwned:val.hatOwned===true,hat:val.hatOwned===true?f('hat'):0,owned:val.owned===true,coat:val.owned===true?f('coat'):0,wet:f('wet'),storm:f('storm'),mist:f('mist'),dust:f('dust'),snow:f('snow'),wind:0,glint:0,wait:3+Math.random()*4,clock:Number.isFinite(val.clock)?val.clock:0};
+ skyState={stops:rainStops(),wet:f('wet'),storm:f('storm'),mist:f('mist'),dust:f('dust'),snow:f('snow'),wind:0,glint:0,wait:3+Math.random()*4,clock:Number.isFinite(val.clock)?val.clock:0};
  if(rainAudio){rainAudio.gain.setTargetAtTime(0,ctx.currentTime,.5);rainMix=0}
 }
 function rainSound(){
@@ -1948,48 +1944,6 @@ function shiftSky(dt){
   rainMix=mix<.0011?0:mix;
   rainAudio.gain.setTargetAtTime(rainMix,ctx.currentTime,.23)
  }
- // Put the coat on first. Take the hat off before lowering the hood.
- const wear=wet&&s.wet>.22,remove=!wet&&s.wet<.58;
- if(s.owned)s.coat=clamp(s.coat+dt*(wear?.61:remove&&!s.hat?-.62:0));
- if(s.hatOwned)s.hat=clamp(s.hat+dt*(wear&&(!s.owned||s.coat===1)?.77:remove?-.83:0))
-}
-const gearItems=[['coatSale','owned','Raincoat',3],['hatSale','hatOwned','Rain hat',2]];
-function coatOffer(){
- const show=!!shop&&isWet(shop.b);
- visibility('gear',!show);
- for(const [id,key,name,cost] of gearItems){
-  visibility(id,!show);
-  $(id).disabled=!!sale||skyState[key]||balance()<cost;
-  label(id,name+'  ·  '+(skyState[key]?'Owned':cost+' coins'))
- }
-}
-for(const [id,key,name,cost] of gearItems)$(id).onclick=()=>{
- if(mode!=='market'||!shop||sale||balance()<cost||skyState[key]||!isWet(shop.b))return;
- spent+=cost;skyState[key]=true;refreshMenu();pickup(false);
- label('special',shop.chef+'  ·  “'+(key==='owned'?'Pull the coat snug':'Set the hat on your head')+' when you step outside.”');
- if(!checkpoint())label('special',name+' purchased for this session. Storage unavailable.')
-};
-function hatArt(angle=PI){
- oval('#6d3728',0,.014,.309,.06);
- g.beginPath();g.moveTo(-.211,0);g.quadraticCurveTo(-.166,-.274,0,-.233);
- g.quadraticCurveTo(.166,-.274,.211,0);g.closePath();
- g.fillStyle=grad(-.24,0,'#fff3ab','#f9ba44','#ca7129');g.fill();
- oval('#165465',0,-.055,.2,.04);oval('#ffda73',0,-.013,.309,.045);
- // The flower is pinned to the band, so it passes behind the crown.
- const pin=angle-.82,visible=-cos(pin);
- if(visible>0){
-  g.save();g.translate(-.198*sin(pin),-.065);g.scale(visible,1);
-  oval('#fffaaf',0,0,.035);oval('#e57238',0,0,.016);g.restore()
- }
-}
-function raincoat(sway=0,seated=false,angle=orbit){
- coatPanels(sway,seated,angle);
- const a=skyState.hat;if(!a)return;
- const up=smooth01(a/.72),settle=smooth01((a-.72)/.28);
- g.save();g.globalAlpha*=smooth01(a/.22);
- g.translate(.29*(1-up),-.38-.766*up+.228*settle);
- g.rotate(-.52*(1-up)+.09*sin(PI*settle)+sway*.35);
- hatArt(angle);g.restore()
 }
 function heart(){
  const light=foodLight().power,pulse=clamp(garden.pulse/2),progress=clamp(level/50+(coins+5*gold)/650);
@@ -1998,63 +1952,6 @@ function heart(){
  g.save();g.translate(0,-.423);
  glow(0,0,r*1.65,'#ff9a3678');glow(0,0,r,'#ff812fe6');glow(0,0,r*.65,'#ffd56eff');
  oval('#fff9ce',0,0,.032+.034*light+.009*progress,.037+.022*light);
- g.restore()
-}
-// Local units relative to the hips. The panels settle first, then the hood.
-function coatPanels(sway,seated,angle){
- const a=skyState.coat;if(a<=0)return;
- const fasten=smooth01((a-.08)/.65),spread=sin(PI*fasten);
- const hood=smooth01((a-.55)/.42),hem=(seated?.07:.335)*fasten;
- const trim='#fcd382',deep='#103e52';
- g.save();g.globalAlpha*=smooth01(a/.21);
- const bottom=-.515+.515*fasten+hem;
- let w=.232+.136*fasten+.082*spread;
- g.beginPath();g.moveTo(-.075,-.652);
- g.quadraticCurveTo(-.307,-.62,-.256,-.414);
- g.quadraticCurveTo(-.25+sway*.3,-.116-.36*(1-fasten),-w+sway,bottom-.045);
- g.quadraticCurveTo(sway,bottom+.116,w+sway,bottom-.045);
- g.quadraticCurveTo(.25+sway*.3,-.116-.36*(1-fasten),.256,-.414);
- g.quadraticCurveTo(.307,-.62,.075,-.652);g.closePath();
- g.fillStyle=grad(-.67,bottom+.05,'#5bc5b8','#187886',deep);g.fill();
- g.strokeStyle='#123953';g.lineWidth=.015;g.stroke();
- g.save();g.clip();g.globalAlpha*=fasten;
- for(let side of [-1,1]){
-  poly('#06294444',side*.167,-.52,side*.2+sway*.34,.012,side*w+sway,bottom,side*.24,-.1);
-  g.beginPath();g.moveTo(side*(.028+.14*spread),-.584);g.lineTo(side*.018+sway,bottom+.04);g.strokeStyle='#f0bd7166';g.lineWidth=.011;g.stroke();
-  for(let j=1;j<4;j++){let xx=side*j*.079+sway;oval(trim,xx,bottom-.054-.17*j*.079,.014,.031,side*.48)}
- }
- g.strokeStyle=trim;g.lineWidth=.019;
- g.beginPath();g.moveTo(-w+sway,bottom-.103);g.quadraticCurveTo(sway,bottom+.051,w+sway,bottom-.103);g.stroke();
- g.restore();
- oval('#134961',0,-.617,.238,.087);oval('#389890',0,-.635,.222,.082);
- // The camera looks along the traveller's forward axis at zero orbit.
- const front=-cos(angle),across=-sin(angle);
- if(front>0)oval(trim,.202*across,-.582,.029*front,.029);
- if(hood>0){
-  g.save();g.translate(0,-.642);g.scale(1,hood);
-  g.beginPath();g.moveTo(-.21,.021);g.quadraticCurveTo(-.252,-.404,-.026,-.433);
-  g.quadraticCurveTo(.236,-.416,.205,.021);g.quadraticCurveTo(0,.087,-.21,.021);
-  g.fillStyle=grad(-.43,0,'#60c6b8','#227487','#0e4156');g.fill();g.strokeStyle=deep;g.lineWidth=.014;g.stroke();
-  g.clip();
-  // The rear has a stitched centre seam, never a second opening.
-  if(front<0){
-   const seam=-.21*across;
-   g.save();g.globalAlpha*=-front;
-   g.beginPath();g.moveTo(-.026,-.433);g.quadraticCurveTo(seam*1.18,-.36,seam,.034);
-   g.strokeStyle='#104660';g.lineWidth=.013;g.stroke();
-   g.translate(.009,0);g.strokeStyle='#84ddc4';g.lineWidth=.004;g.stroke();g.restore()
-  }
-  // Foreshorten the opening to a thin profile, then hide it as it turns away.
-  const width=.35*smooth01((front+.29)/.38)+.65*max(0,front);
-  if(width>0){
-   const offset=.157*across*(1-.32*max(0,front));
-   g.save();g.translate(offset,-.179);g.scale(width,.82+.18*max(0,front));
-   oval('#113749',0,0,.166,.191);g.strokeStyle=trim;g.lineWidth=.014;g.stroke();
-   const light=foodLight();oval(light.power?light.body:'#fff8cd',.012*across,0,.134,.159);
-   g.restore()
-  }
-  g.restore()
- }
  g.restore()
 }
 function cloudLight(){
@@ -2111,12 +2008,99 @@ function rainfall(){
  }
  g.restore()
 }
+// One quiet, optional diversion per chapter. A set bit records a visited marker.
+function makePastimes(){
+ const out=[];let previous=-1;
+ for(let i=0;i<25;i++){
+  const zone=trailPlan.zones[i],lo=gates[i-1]?.[1]||0,len=gates[i][1]-lo;
+  const kind=i===0?0:(previous+1+zone.form%2)%3;
+  previous=kind;
+  const side=-zone.side;
+  for(let j=0;j<(kind===2?1:3);j++){
+   const b=lo+max(len*(.68+.035*(zone.pattern-1)),len*.53+11.5)+(j-(kind===2?0:1))*5;
+   let a=path(b)+side*(kind===0?2.9:4.25)+side*.52*sin(j*3.8+i);
+   if(abs(a)>15)a=path(b)-side*3;
+   out.push({a,b,i,j,kind,color:zone.flowers})
+  }
+ }
+ return out
+}
+function chapterCount(){return garden.bits.filter(n=>n===7).length}
+function nearbyPastime(){
+ if(nearShop||task||activity||climb||auto||mounted>=0||lift||shore)return null;
+ return trailPlan.games.find(o=>o.kind&&!(garden.bits[o.i]&(1<<o.j))&&abs(o.b-z)<3&&gap(o)<2.85)
+}
+function finishMarker(o){
+ const {i,j,kind}=o;
+ if(garden.bits[i]&(1<<j))return;
+ garden.bits[i]|=kind===2?7:1<<j;
+ const done=garden.bits[i]===7;
+ const count=garden.bits[i].toString(2).split('1').length-1;
+ garden.flourish={i,j,age:0};garden.pulse=2;
+ burst=done?3:1.9;
+ reward=done?['The stones sing together','The garden awakens','A wish takes flight'][kind]+'  ·  +2 coins':
+  (kind?'Flowers watered':'Chimes sounded')+'  '+count+' / 3';
+ if(!muted){
+  note([440,554.37,659.25][j],2.5,.11);
+  if(done)[330,440,554.37,659.25,880].forEach((n,k)=>note(n,3,.065,.16+k*.15))
+ }
+ label('flash',reward);if(done)wallet();checkpoint()
+}
+function pastimeArt(u,w,k,o){
+ const done=garden.bits[o.i]&(1<<o.j),event=garden.flourish;
+ const age=event&&event.i===o.i&&event.j===o.j?event.age:9;
+ const bloom=done?smooth01(age/1.4):0,clock=prefs.calm?0:t;
+ g.save();g.translate(u,w);g.scale(k,k);
+ g.globalAlpha*=smooth01((38-F/k)/9);
+ oval('#193c435e',0,0,.88,.16);
+ const gold='#ffdb83',ivory='#fff6cf';
+ if(!done){
+  glow(0,-.84,1.58,'#ffcf6799');
+  const y=-1.95+.1*sin(clock*2+o.j);
+  poly(ivory,-.105,y,0,y-.19,.105,y,0,y+.19)
+ }
+ if(o.kind===0){
+  oval('#284656',0,-.09,1.06,.24);oval(done?gold:'#93e7df',0,-.16,1,.202);
+  oval('#245368',0,-.17,.91,.15);
+  for(let n=0;n<=o.j;n++){
+   const a=(n-o.j/2)*.24;
+   oval(done?gold:ivory,a,-.19,.082,.042)
+  }
+  if(!done){oval(ivory,-.07,-1,.14,.107,-.4);g.fillStyle=ivory;g.fillRect(.028,-1.46,.05,.46);poly(ivory,.04,-1.46,.28,-1.34,.04,-1.29)}
+ }else if(o.kind===1){
+  for(let j=-1;j<=1;j++){
+   let x=j*.4,y=-.77+.18*abs(j)-.44*bloom;
+   g.fillStyle='#306d56';g.fillRect(x-.035,y,.07,-y);
+   oval('#62bb72',x+.12,y*.51,.22,.082,-.46);
+   for(let l=0;l<8;l++){
+    const a=l*PI/4,r=.05+.196*bloom;
+    oval(j?o.color:'#ff9389',x+r*cos(a),y+r*sin(a),.133,.066+.035*bloom,a)
+   }
+   oval(gold,x,y,.069+.05*bloom)
+  }
+ }else{
+  oval('#25535b',0,-.1,.63,.156);oval(gold,0,-.16,.54,.086);
+  if(age<5||!done){
+   if(done){g.globalAlpha*=1-smooth01((age-3)/2);g.translate(.31*sin(age*2),-age*1.38)}
+   glow(0,-.85,1.35,'#ffae47cc');oval('#ec7656',0,-.87,.45,.58);oval('#ffcc75',0,-.87,.355,.565);
+   oval(ivory,0,-.87,.18,.55);
+   for(let s of [-1,1])oval('#744336',0,-.87+s*.535,.24,.081)
+  }
+ }
+ if(age<3){
+  g.globalAlpha*=1-age/3;
+  for(let n=0;n<18;n++)oval(n%2?ivory:o.color,sin(n*7+age)*(.4+age*.34),-.31-age*(.55+n%6*.18),.038,.071,n+age)
+ }
+ g.restore()
+}
+
 function setField(){
  shore=lakes.find(o=>abs(o.b+8-z)<11&&water(x,z)<2.33);
  const ok=mounted<0&&!climb&&!activity&&!nearShop&&!lift&&!auto;
  visibility('fieldKey',!ok);
  if(!ok)return;
- const action=task?task.type==='plant'?'Planting…':task.reel?'Landing…':task.time>=task.bite?'Reel in!':'Watch the float':shore?'Cast line':'Plant seed';
+ const marker=nearbyPastime();
+ const action=marker?(marker.kind===1?'Water flowers':'Release lantern'):task?task.type==='plant'?'Planting…':task.reel?'Landing…':task.time>=task.bite?'Reel in!':'Watch the float':shore?'Cast line':'Plant seed';
  label('fieldKey',(touch?'':'T  ·  ')+action)
 }
 function plantOrFish(){
@@ -2126,6 +2110,7 @@ function plantOrFish(){
   return
  }
  setField();
+ const marker=nearbyPastime();if(marker){finishMarker(marker);setField();return}
  if(shore){
   const aim=atan2(shore.a-x,shore.b+8-z);
   task={type:'fish',time:0,bite:2.4+Math.random()*1.9,aim,initial:yaw,cam:orbit,reel:0,area:worldAt(shore.b)};
@@ -2140,6 +2125,7 @@ function plantOrFish(){
  v=sprint=bank=0;route=null;setField()
 }
 function tend(dt){
+ if(garden.flourish&&(garden.flourish.age+=dt)>5)garden.flourish=null;
  garden.land=max(0,garden.land-dt);garden.full=max(0,garden.full-dt);garden.pulse=max(0,garden.pulse-dt);
  for(let o of garden.trees)if(o.growth<1)o.growth=min(1,o.growth+dt/7);
  milestones(dt);
@@ -2329,6 +2315,7 @@ function arrangeJourney(key){
    let m=markets[o.i];o.a=path(m.b)*6/7+m.a/7
   }
  }
+ trailPlan.games=makePastimes();
  if(routeReady){
   plants.clear();lifeCell.cache=null;pending=null;
   if(painter)painter.postMessage({layout:true,trailPlan,gates,loot,people,animals,pools,groves,detours,keeps,outskirts})
@@ -3242,6 +3229,11 @@ function scatter(){
  function insert(p,type,q){
  bins[floor(p[3])].push({type,q,dist:p[3],u:p[0],w:p[1],k:p[2]})
  }
+ for(const o of trailPlan.games){
+  if(abs(o.b-cz)>40||abs(o.a-cx)>40)continue;
+  const p=point(o.a,o.b,ground(o.a,o.b));
+  if(p[3]>1.25&&p[3]<38)insert(p,14,o)
+ }
  fieldArt(insert);scatterLife(insert);chapterLife(insert);
  if(prefs.weather)for(const o of skyState.stops){
   if(abs(o.b-cz)>80)continue;
@@ -3532,6 +3524,7 @@ function field(){
    let trim=ridge<w-2&&ridge<H;
    if(trim){g.save();g.beginPath();g.rect(0,0,W,max(0,ridge+1));g.clip()}
    if(!o.type)plantArt(o,o.dist);
+   else if(o.type===14)pastimeArt(u,w,k,o.q);
    else if(o.type===13)encounter(u,w,k,o.q);
    else if(o.type===12)ripples(u,w,k,o.q);
    else if(o.type===11)growTree(u,w,k,o.q);
@@ -3841,34 +3834,11 @@ function onFoot(){
   elbow=joint(side,.242+.048*liftRod,shoulder-.305+liftRod*(-.05+.074*sweep),-.062+.142*liftRod);
   g.save();g.globalAlpha*=liftRod;rod(task,hand);g.restore()
  }
- // Reach through each sleeve in turn, then draw the hood up. Reverse to pack away.
- const wear=skyState.coat;
- if(wear>0&&wear<1&&!task){
-  const sleeve=clamp((wear-.04-(side>0?.18:0))/.49),reach=sin(PI*sleeve)**2;
-  const hood=sin(PI*clamp((wear-.51)/.49))**2,move=max(hood,reach);
-  const target=joint(side,.43-.245*hood,hip+.54+.37*hood,.14);
-  const mid=joint(side,.34+.033*hood,hip+.28+.28*hood,.016);
-  for(let j=0;j<2;j++){hand[j]+=(target[j]-hand[j])*move;elbow[j]+=(mid[j]-elbow[j])*move}
- }
- const cap=skyState.hat;
- if(cap>0&&cap<1&&!task){
-  const up=smooth01(cap/.72),drop=smooth01((cap-.72)/.28);
-  const reach=smooth01(cap/.25)*(1-smooth01((cap-.84)/.16));
-  const grip=joint(side,.226,hip+.38+.766*up-.228*drop,.16*(1-up));
-  const mid=joint(side,.386,hip+.24+.52*up-.13*drop,.1);
-  for(let j=0;j<2;j++){hand[j]+=(grip[j]-hand[j])*reach;elbow[j]+=(mid[j]-elbow[j])*reach}
- }
  const shoulderJoint=joint(side,.176,shoulder,forward-side*twist);
  arms.push({swing:(side*.23)*sin(orbit)+(forward-.23*swing)*cos(orbit),draw:()=>{
  let col=food.power?food.body:swing<0?'#ffe5a0':'#fffde5';
  bone(shoulderJoint,elbow,.066,.05,col);
  bone(elbow,hand,.049,.035,col);
- if(wear>.03){
-  const f=smooth01((wear-.04-(side>0?.18:0))/.42);
-  g.save();g.globalAlpha*=f;
-  bone(shoulderJoint,elbow,.082,.069,'#226876');
-  bone(elbow,[elbow[0]*.2+hand[0]*.8,elbow[1]*.2+hand[1]*.8],.067,.059,'#247b81');g.restore()
- }
  oval(col,...hand,.044,.065,side*.19)
  }})
  }
@@ -3886,7 +3856,7 @@ function onFoot(){
  g.quadraticCurveTo(0,.108,-.135,.056);g.fill();
  bone([0,-.59],[0,-.742],.078,.065,'#fffde4');
  g.scale(1/(1-.32*abs(sin(orbit))),1);oval(food.power?food.body:'#fffef0',0,-.84,.134,.166);
- raincoat(.032*run*sin(stride)+.039*skyState.wind);heart();g.restore();arms[1].draw();g.shadowBlur=0;
+ heart();g.restore();arms[1].draw();g.shadowBlur=0;
  for(let j=0;j<floor(light*26);j++){
  let a=j*2.4+(prefs.calm?0:t*.85),r=.43+light*.24;
  oval('#fffcc9',cos(a)*r,-1+sin(a*1.32)*.95,.008+.009*light)
@@ -3939,7 +3909,7 @@ function startPainter(){
  if(!window.Worker||!window.OffscreenCanvas)return;
  let url;
  try{
- const funcs=[hatArt,coatPanels,chapterLife,encounter,archTrim,regionIndex,onFoot,water,foodLight,heart,raincoat,cloudLight,rainfall,fieldArt,ripples,growTree,rod,lifeCell,scatterLife,drawLife,booth,dish,instrument,stationArt,company,recital,cycle,tread,smooth01,path,poly,oval,glow,grad,point,sky,sprite,scaledSprite,flora,scatter,plantArt,terrain,field,token,groveArt,arch,treasure,visitor,caravan,critter,shrine,landmark,weather,runner,paintWorld];
+ const funcs=[pastimeArt,chapterLife,encounter,archTrim,regionIndex,onFoot,water,foodLight,heart,cloudLight,rainfall,fieldArt,ripples,growTree,rod,lifeCell,scatterLife,drawLife,booth,dish,instrument,stationArt,company,recital,cycle,tread,smooth01,path,poly,oval,glow,grad,point,sky,sprite,scaledSprite,flora,scatter,plantArt,terrain,field,token,groveArt,arch,treasure,visitor,caravan,critter,shrine,landmark,weather,runner,paintWorld];
  const src=`
  const {sin,cos,floor,abs,min,max,hypot,PI,atan2,exp}=Math,tau=2*PI;
  const rnd=${rnd},clamp=${clamp},wrap=${wrap},ground=${ground},winding=${winding},worldAt=${worldAt},brightness=${brightness};
@@ -3985,7 +3955,7 @@ function startPainter(){
 }
 function paint(){
  if(!painter){paintWorld();paintCount++;return}
- let pose={pivot:{...pivot},skyState:{...skyState},garden:{land:garden.land,food:garden.food,full:garden.full,badges:garden.badges,pulse:garden.pulse,trees:garden.trees.filter(o=>abs(o.b-z)<86&&abs(o.a-x)<86)},task,villageSeed,bonus:caches.map(o=>o.taken),W,H,baseF,detail,orbit,pitch,range,x,z,yaw,v,lift,t,level,stride,bank,coins,gold,burst,tone,sprint,prefs,activity,climb,stations:stations.filter(o=>abs(o.b-z)<60),mounted,parked,found:keeps.map(o=>o.taken),taken:loot.map(o=>o.taken),met:people.map(o=>o.met),befriended:animals.reduce((bits,o)=>bits|(o.met<<o.i),0)};
+ let pose={pivot:{...pivot},skyState:{...skyState},garden:{bits:garden.bits,flourish:garden.flourish,land:garden.land,food:garden.food,full:garden.full,badges:garden.badges,pulse:garden.pulse,trees:garden.trees.filter(o=>abs(o.b-z)<86&&abs(o.a-x)<86)},task,villageSeed,bonus:caches.map(o=>o.taken),W,H,baseF,detail,orbit,pitch,range,x,z,yaw,v,lift,t,level,stride,bank,coins,gold,burst,tone,sprint,prefs,activity,climb,stations:stations.filter(o=>abs(o.b-z)<60),mounted,parked,found:keeps.map(o=>o.taken),taken:loot.map(o=>o.taken),met:people.map(o=>o.met),befriended:animals.reduce((bits,o)=>bits|(o.met<<o.i),0)};
  if(busy){pending=pose;return}
  busy=true;painter.postMessage(pose)
 }

@@ -31,3 +31,21 @@ for(let key of ['KeyA','KeyD']){
  assert(pivot.weight<.001)
 }
 console.log('Saved trails, legacy routes and stationary pivots passed');
+
+for(let n=1;n<=24;n++){
+ init({routeKey:n,villageSeed:n});play();muted=true;
+ const kinds=new Set();
+ for(const o of trailPlan.games){
+  x=o.a;z=o.b;level=o.i;proximity();kinds.add(o.kind);
+  if(!o.kind)gather();
+  else{assert.equal(nearbyPastime(),o,JSON.stringify([n,o,nearShop]));plantOrFish()}
+  assert(garden.bits[o.i]&(1<<o.j));
+  if(n===1)paintWorld()
+ }
+ assert.equal(kinds.size,3);assert.equal(chapterCount(),25);
+ const purse=balance();assert(purse>=50);checkpoint();restore(saved('auto'));
+ assert.equal(chapterCount(),25);assert.equal(balance(),purse);
+ for(const o of trailPlan.games)finishMarker(o);
+ assert.equal(balance(),purse)
+}
+console.log('All three activities, saves and one-time rewards passed on 24 journeys')
