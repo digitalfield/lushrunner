@@ -1,24 +1,11 @@
-# LUSHRUNNER — Open World & Markets Update
+# LUSHRUNNER — GitHub Pages export
 
-A cosy game where you explore, meditate and travel through different areas to reach the ultimate goal.
+Source: library file LUSHRUNNER.html (4,222,091 bytes). The index.html is byte-identical to that file. The exact Living World Update version label could not be independently verified.
 
-The creative direction focuses on peaceful exploration, mindfulness and personal discovery. Meditation and the ultimate goal are planned gameplay features; the current prototype implements travel and markets.
+Deploy: extract the ZIP, upload its contents to the repository root, then choose Settings > Pages > Deploy from a branch > main > / (root). No build step.
 
-## Run locally
+The game includes inline graphics, code and generated audio. The two icon files are derived from its embedded insignia; the original code requests these at the domain root, so on project Pages URLs browser icon requests may miss unless hosted at the domain root. Gameplay source is deliberately unchanged. Browser saves are origin-specific and are not included.
 
-Run `python -m http.server 8000` and visit http://localhost:8000.
+SHA-256 of index.html: 412b516dd8cb6a65a8af1e43dc7c472df59da505a789eee1063c0d61c70a6b75
 
-## Features
-
-- Connected world districts and travel costs
-- Local markets with changing prices and limited stock
-- Inventory, credits and persistent local saves
-- Keyboard navigation and responsive interface
-
-## Status
-
-Initial standalone prototype, not a verified port of any previous LUSHRUNNER implementation. All currency is fictional. No backend or multiplayer.
-
-## Standalone edition
-
-Download `game.html` and open it in a modern browser. All game code and styles are embedded; no server or internet connection is required. Local saves depend on browser support.
+Archive integrity and source byte identity verified; full browser gameplay and live deployment not tested.
