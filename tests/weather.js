@@ -68,3 +68,26 @@ assert(!skyState.hat&&!skyState.coat);
 z=stop.b;skySeconds(1);assert(!skyState.hat&&skyState.coat>0);skySeconds(4);
 assert(skyState.hat===1&&skyState.coat===1);drawSample('both');
 console.log('600 trailside shops, 24 guided approaches, hat purchases, persistence and layered dressing passed');
+
+// Check the actual hood pixels. The luminous face is cream, the reverse is teal.
+function hoodPixels(angle,hat){
+ orbit=angle;skyState.hat=hat;
+ g.save();g.clearRect(0,0,160,160);g.translate(80,320);g.scale(300,300);raincoat();g.restore();
+ const data=g.getImageData(0,57,160,38).data;
+ let count=0,sum=0;
+ for(let j=0;j<data.length;j+=4){
+  if(data[j]>245&&data[j+1]>235&&data[j+2]>180&&data[j+3]>240){
+   count++;sum+=(j/4)%160-80
+  }
+ }
+ return {count,offset:sum/max(1,count)}
+}
+for(let hat of [0,1]){
+ for(let i=-3;i<=3;i++)assert.equal(hoodPixels(i*PI/8,hat).count,0);
+ const front=hoodPixels(PI,hat);assert(front.count>1800&&abs(front.offset)<2);
+ for(let sign of [-1,1]){
+  const side=hoodPixels(sign*PI/2,hat);
+  assert(side.count>300&&side.count<front.count*.55&&side.offset*sign<-30)
+ }
+}
+console.log('Rear hood coverage, front opening and both profiles passed with and without hat');

@@ -542,7 +542,7 @@ function interaction(){
  stroke(white,31,px,py,shoulderX,shoulderY);
  stroke(white,15,shoulderX,shoulderY,hx,hy);
  oval(white,hx,hy,16,20,angle);
- g.save();g.translate(px,py);g.rotate(angle);g.scale(112,112);raincoat(0,true);heart();g.restore();
+ g.save();g.translate(px,py);g.rotate(angle);g.scale(112,112);raincoat(0,true,PI*.67);heart();g.restore();
  stroke('#ffefa8',14,shoulderX+3,shoulderY,(shoulderX+handX)*.5+12,(handY+shoulderY)*.5+14,handX,handY);
  oval(white,handX,handY,8);
  if(!r)return;
@@ -671,8 +671,13 @@ function caravan(u,w,k,p,riding,portraitView=false){
   limb([off,body,0],[off+tilt,body+.504,lean],.154,.193,(foodLight().power?foodLight().body:'#fff9d0'));
   limb([off+tilt,body+.524,lean],[off+tilt,body+.739,lean],.078,.067,(foodLight().power?foodLight().body:'#fffbd9'));
   ball(off+tilt,body+.826,lean,.143,(foodLight().power?foodLight().body:'#fffef4'),.173);
-  const centre=pt(off+tilt*.52,body,lean*.52);
-  pieces.push([-4,()=>{g.save();g.translate(centre[0],centre[1]);g.scale(centre[3],centre[3]);g.rotate(tilt);raincoat(0,true);heart();g.restore()}])
+  // Keep the hood on the projected head when leaning into a turn on a mount.
+  const centre=pt(off,body,0),head=pt(off+tilt,body+.826,lean);
+  const hx=head[0]-centre[0],hy=centre[1]-head[1];
+  pieces.push([-4,()=>{
+   g.save();g.translate(centre[0],centre[1]);g.rotate(atan2(hx,hy));
+   g.scale(head[3],hypot(hx,hy)/.826);raincoat(0,true,angle);heart();g.restore()
+  }])
  }else if(!portraitView){
   glow(0,-neck-.71,.34,'#ffcd6699');
   for(let i=-1;i<=1;i++)oval('#ffedaa',i*.076,-neck-.76+.03*abs(i),.032,.041);
@@ -1367,7 +1372,7 @@ function recital(u,w,k){
  }
  line(0,-hip,sway,-hip-.48,.321,foodLight().power?foodLight().body:'#fffad0');line(sway,-hip-.51,sway,-hip-.78,.124);
  oval('#fffef4',sway,-hip-.836,.14,.168,.076*sin(a.time*2));
- g.save();g.translate(sway,-hip);raincoat(0,rest);heart();g.restore();
+ g.save();g.translate(sway,-hip);raincoat(0,rest,orbit-a.turn);heart();g.restore();
  if(!rest){g.save();g.globalAlpha*=b;glow(0,-hip-.33,1.09,'#fff7b7ce');
   for(let j=0;j<19;j++){
    let q=(j*.37+a.time*.39)%1;oval('#fff6be',.79*sin(j*12+q*2.5),-.6-q*1.9,.021*(1-q))
@@ -1652,7 +1657,7 @@ function paintCounter(){
  const receive=smooth01((when-1.39)/.41);
  const px=558-132*hold+receive*hold*(90+26*tuck),py=211-46*hold+receive*hold*(22-67*tuck);
  line((food.power?food.body:'#ffefb3'),19,562,156,498-10*hold+share*47,193+12*share);line((food.power?food.body:'#fffbd6'),17,498-10*hold+share*47,193+12*share,px,py);oval((food.power?food.body:'#fffbe4'),px,py,11);
- g.save();g.translate(583,209);g.scale(117,117);raincoat(0,true);heart();g.restore();
+ g.save();g.translate(583,209);g.scale(117,117);raincoat(0,true,PI*.67);heart();g.restore();
  if(sale){
   if(when<.66){let a=499-184*paid,b=174-34*sin(PI*paid);glow(a,b,47,'#ffe266c7');if(id===2)box('#ffbc32',a-19,b-10,38,20);else oval('#ffcf45',a,b,13);oval('#fff3a9',a-4,b-4,5)}
   if(when<3.12){let size=23-9*smooth01((when-1.83)/.28)-14*smooth01((when-2.76)/.36);dish(id,when<1.39?handX:px,(when<1.39?handY:py)-14,size,region)}
@@ -1964,22 +1969,27 @@ for(const [id,key,name,cost] of gearItems)$(id).onclick=()=>{
  label('special',shop.chef+'  ·  “'+(key==='owned'?'Pull the coat snug':'Set the hat on your head')+' when you step outside.”');
  if(!checkpoint())label('special',name+' purchased for this session. Storage unavailable.')
 };
-function hatArt(){
+function hatArt(angle=PI){
  oval('#6d3728',0,.014,.309,.06);
  g.beginPath();g.moveTo(-.211,0);g.quadraticCurveTo(-.166,-.274,0,-.233);
  g.quadraticCurveTo(.166,-.274,.211,0);g.closePath();
  g.fillStyle=grad(-.24,0,'#fff3ab','#f9ba44','#ca7129');g.fill();
  oval('#165465',0,-.055,.2,.04);oval('#ffda73',0,-.013,.309,.045);
- oval('#fffaaf',.145,-.065,.035);oval('#e57238',.145,-.065,.016)
+ // The flower is pinned to the band, so it passes behind the crown.
+ const pin=angle-.82,visible=-cos(pin);
+ if(visible>0){
+  g.save();g.translate(-.198*sin(pin),-.065);g.scale(visible,1);
+  oval('#fffaaf',0,0,.035);oval('#e57238',0,0,.016);g.restore()
+ }
 }
-function raincoat(sway=0,seated=false){
- coatPanels(sway,seated);
+function raincoat(sway=0,seated=false,angle=orbit){
+ coatPanels(sway,seated,angle);
  const a=skyState.hat;if(!a)return;
  const up=smooth01(a/.72),settle=smooth01((a-.72)/.28);
  g.save();g.globalAlpha*=smooth01(a/.22);
  g.translate(.29*(1-up),-.38-.766*up+.228*settle);
  g.rotate(-.52*(1-up)+.09*sin(PI*settle)+sway*.35);
- hatArt();g.restore()
+ hatArt(angle);g.restore()
 }
 function heart(){
  const light=foodLight().power,pulse=clamp(garden.pulse/2),progress=clamp(level/50+(coins+5*gold)/650);
@@ -1991,7 +2001,7 @@ function heart(){
  g.restore()
 }
 // Local units relative to the hips. The panels settle first, then the hood.
-function coatPanels(sway=0,seated=false){
+function coatPanels(sway,seated,angle){
  const a=skyState.coat;if(a<=0)return;
  const fasten=smooth01((a-.08)/.65),spread=sin(PI*fasten);
  const hood=smooth01((a-.55)/.42),hem=(seated?.07:.335)*fasten;
@@ -2017,14 +2027,32 @@ function coatPanels(sway=0,seated=false){
  g.beginPath();g.moveTo(-w+sway,bottom-.103);g.quadraticCurveTo(sway,bottom+.051,w+sway,bottom-.103);g.stroke();
  g.restore();
  oval('#134961',0,-.617,.238,.087);oval('#389890',0,-.635,.222,.082);
- oval(trim,0,-.582,.029);
+ // The camera looks along the traveller's forward axis at zero orbit.
+ const front=-cos(angle),across=-sin(angle);
+ if(front>0)oval(trim,.202*across,-.582,.029*front,.029);
  if(hood>0){
   g.save();g.translate(0,-.642);g.scale(1,hood);
   g.beginPath();g.moveTo(-.21,.021);g.quadraticCurveTo(-.252,-.404,-.026,-.433);
   g.quadraticCurveTo(.236,-.416,.205,.021);g.quadraticCurveTo(0,.087,-.21,.021);
   g.fillStyle=grad(-.43,0,'#60c6b8','#227487','#0e4156');g.fill();g.strokeStyle=deep;g.lineWidth=.014;g.stroke();
-  oval('#113749',0,-.179,.166,.191);g.strokeStyle=trim;g.lineWidth=.014;g.stroke();
-  oval(foodLight().power?foodLight().body:'#fff8cd',0,-.179,.134,.159);
+  g.clip();
+  // The rear has a stitched centre seam, never a second opening.
+  if(front<0){
+   const seam=-.21*across;
+   g.save();g.globalAlpha*=-front;
+   g.beginPath();g.moveTo(-.026,-.433);g.quadraticCurveTo(seam*1.18,-.36,seam,.034);
+   g.strokeStyle='#104660';g.lineWidth=.013;g.stroke();
+   g.translate(.009,0);g.strokeStyle='#84ddc4';g.lineWidth=.004;g.stroke();g.restore()
+  }
+  // Foreshorten the opening to a thin profile, then hide it as it turns away.
+  const width=.35*smooth01((front+.29)/.38)+.65*max(0,front);
+  if(width>0){
+   const offset=.157*across*(1-.32*max(0,front));
+   g.save();g.translate(offset,-.179);g.scale(width,.82+.18*max(0,front));
+   oval('#113749',0,0,.166,.191);g.strokeStyle=trim;g.lineWidth=.014;g.stroke();
+   const light=foodLight();oval(light.power?light.body:'#fff8cd',.012*across,0,.134,.159);
+   g.restore()
+  }
   g.restore()
  }
  g.restore()
