@@ -29,10 +29,10 @@ On mobile, drag the left thumbstick to steer and walk or run. Swipe on the right
 
 Each new journey has a different forecast that follows the landscape, including in free roam. Expect passing showers, mist, distant thunder, amber haze and snow. The forecast is saved with your progress.
 
-- Open the Guide and look for a stall marked Rain or Storm. Visit the vendor during wet weather to buy a raincoat for three coins.
-- The traveller puts it on outside, takes it off when the weather clears and wears it again automatically. One purchase lasts the whole journey.
+- Each chapter with rain or a storm has a teal striped Rain Shop with a gold hat sign beside the trail. Press B or tap Guide, select Walk to Rain Shop, then press E or tap Rain Shop at the counter. Permanent stalls also sell rain gear in wet weather.
+- A raincoat costs three coins and a rain hat costs two. Buy either or both and leave the stall to put them on. The traveller stores them when the sky clears and wears them automatically in future showers.
 - The single warm light at the heart brightens with food, discoveries, coins and chapter progress.
-- In Settings, Reduced motion removes storm flashes. Turning off Weather and particles clears the skies and puts the coat away.
+- In Settings, Reduced motion removes storm flashes. Turning off Weather and particles clears the skies and puts both items away.
 
 ## Beyond the trail
 
@@ -45,6 +45,6 @@ Each new journey has a different forecast that follows the landscape, including 
 
 The main game is the self-contained HTML, CSS and JavaScript in **index.html**. Shared rendering functions are registered in `startPainter` for the worker and also run on the main thread. The separate trading prototype in **game.html** has its own assets and tests.
 
-Use Node.js 22 or newer. Run `npm test` for the original world tests. Run `npm install` and `npm run test:journey` for the canvas regression suites covering progression, shops, saves, NPC placement, fishing, planting, gait cycles, character gestures, mounts, instruments, meditation, sampled cinematics, weather spacing and raincoat purchases. Check sound, touch input and fullscreen in a browser.
+Use Node.js 22 or newer. Run `npm test` for the original world tests. Run `npm install` and `npm run test:journey` for the canvas regression suites covering progression, shops, saves, NPC placement, fishing, planting, gait cycles, character gestures, mounts, instruments, meditation, sampled cinematics, weather spacing and rain gear purchases. Check sound, touch input and fullscreen in a browser.
 
 The Pages workflow publishes the root game on pushes to main. **LUSHRUNNER_GitHub_Pages.zip** contains the standalone game and its icons.

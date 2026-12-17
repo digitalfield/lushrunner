@@ -36,3 +36,35 @@ for(let kind of [2,4,5]){
 z=rainShop.b;prefs.weather=false;skySeconds(5);assert.equal(skyState.coat,0);assert(!isWet(z));
 const legacy=saved('auto');delete legacy.skyState;restore(legacy);assert(!skyState.owned&&!skyState.coat);
 console.log('Raincoat purchase, funds, duplicate protection, reload, dressing, clearing, mounts, weather settings and legacy saves passed')
+
+prefs.weather=true;
+for(let n=0;n<100;n++){
+ const key=(n*77397)>>>0;
+ init({routeKey:key,villageSeed:key});play();muted=true;
+ assert.equal(skyState.stops.length,6);
+ for(const o of skyState.stops){
+  assert.equal(regionIndex(o.b),o.j);assert(isWet(o.b)&&water(o.a,o.b)>2);
+  x=path(o.b);z=o.b;proximity();assert.equal(nearShop,o);
+  if(n<4){
+   level=o.j;x=gates[level-1][0];z=gates[level-1][1]+1;yaw=0;
+   openBook();$('rainStop').onclick();
+   assert.equal(route,o);assert(!roaming);
+   for(let k=0;k<1000&&auto;k++)update(.025);
+   assert(!route&&!auto&&nearShop===o);talk();assert(shop.branch);closeBook()
+  }
+ }
+}
+init();play();muted=true;
+let stop=skyState.stops[0];x=stop.a;z=stop.b-4;proximity();skySeconds(3);talk();
+coins=1;refreshMenu();$('hatSale').onclick();assert(!skyState.hatOwned);
+coins=5;loot.filter(o=>!o.bar).slice(0,5).forEach(o=>o.taken=true);refreshMenu();
+$('hatSale').onclick();$('hatSale').onclick();assert.equal(balance(),3);closeBook();
+skySeconds(.6);assert(skyState.hat>0&&skyState.hat<1);drawSample('hat-only');
+skySeconds(1);assert.equal(skyState.hat,1);assert(!skyState.coat);
+talk();$('coatSale').onclick();closeBook();skySeconds(3);checkpoint();restore(saved('auto'));
+assert.equal(balance(),0);assert(skyState.hatOwned&&skyState.owned);assert.equal(skyState.hat,1);
+z=0;skySeconds(.9);assert(skyState.hat<1&&skyState.coat===1);skySeconds(4);
+assert(!skyState.hat&&!skyState.coat);
+z=stop.b;skySeconds(1);assert(!skyState.hat&&skyState.coat>0);skySeconds(4);
+assert(skyState.hat===1&&skyState.coat===1);drawSample('both');
+console.log('600 trailside shops, 24 guided approaches, hat purchases, persistence and layered dressing passed');
