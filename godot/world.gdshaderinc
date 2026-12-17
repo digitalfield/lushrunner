@@ -26,11 +26,11 @@ float noise2(vec2 p){
  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);
 }
 vec3 fog_color(float z){
- vec3 col=mix(vec3(.96,.78,.57),vec3(.61,.81,.71),smoothstep(755.,805.,z));
+ vec3 col=mix(vec3(.815,.901,.936),vec3(.65,.855,.818),smoothstep(755.,805.,z));
  col=mix(col,vec3(1.,.72,.46),smoothstep(1330.,1380.,z));
  return mix(col,vec3(.81,.9,1.),smoothstep(1905.,1955.,z));
 }
 vec3 mist(vec3 c,float d,float z){
- return mix(c,fog_color(z),smoothstep(7.,123.-haze*41.,d)*.88);
+ return mix(c,fog_color(z),smoothstep(4.,96.-haze*29.,d)*.94);
 }
 uniform bool lean_view=false;

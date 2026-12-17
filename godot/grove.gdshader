@@ -31,15 +31,15 @@ void vertex(){
   local*=scale*vec3(1.9,.48+ledge*(.69+2.2*sand),1.4);
   local.x+=local.y*.21;
   local.y+=sin(local.x*2.)*.12;
-  paint=mix(vec3(.245,.32,.337),vec3(.54,.62,.56),r.w);
+  paint=mix(vec3(.21,.31,.365),vec3(.54,.62,.56),r.w);
   paint=mix(paint,vec3(.88,.417,.238),sand);
   paint=mix(paint,vec3(.73,.88,.992),snow*smoothstep(-.31,.12,NORMAL.y));
   lighting=.6+.46*max(dot(NORMAL,normalize(vec3(.43,1.,-.68))),0.);
  }else if(layer<2){
-  float flower=layer==1?0.:step(r.z,.52+.21*sin(.52*p.x+.91*p.y));
+  float flower=layer==1?0.:step(r.z,.45+.32*sin(.64*p.x+.54*p.y+1.3*sin(.52*p.y)));
   float variant=flower>.5?floor(r.w*5.999):6.+step(.5,r.w);
   lookup=vec2(mod(variant,4.),floor(variant/4.))*.25*vec2(1.,2.)+UV*vec2(.25,.5);
-  float size=(.38+.43*r.w+.23*flower)*size_fade*smoothstep(.64,1.83,road)*smoothstep(1.8,3.8,length(from_eye));
+  float size=(.39+.39*r.w+.1*flower)*size_fade*smoothstep(.64,1.83,road)*smoothstep(1.8,3.8,length(from_eye));
   size*=1.-sand*.45-snow*.47;
   if(size<.06||r.z<.64*sand+.59*snow)hidden=true;
   local=vec3((INV_VIEW_MATRIX[0].xyz*(VERTEX.x+.136*sin(wind*1.46+p.y*.9+3.*r.z)*(1.-UV.y))+vec3(0.,VERTEX.y+.44,0.))*size);
@@ -47,13 +47,13 @@ void vertex(){
   paint=mix(paint,vec3(.85,.97,1.24),snow);
   lighting=.74+.11*sin(2.1*p.x+p.y)+.37*(1.-UV.y);
  }else{
-  float variant=r.z<.52?floor(r.w*2.):2.+step(.91,r.z);
+  float variant=r.z<.68?floor(r.w*2.):2.+step(.975,r.z);
   if(jungle>.5)variant=floor(r.w*2.);
   if(snow>.5)variant=4.+step(.62,r.w);
   if(sand>.5)variant=6.+step(.44,r.w);
   if(road<7.3||d<5.1||length(from_eye)<5.5||r.w<.52*sand)hidden=true;
   if(r.w<.28-.27*jungle-.17*snow)hidden=true;
-  float size=(5.8+r.z*r.z*8.+jungle*3.8)*size_fade*smoothstep(5.1,8.,d)*smoothstep(5.5,9.,length(from_eye));
+  float size=(5.2+r.z*r.z*4.7+jungle*3.8)*size_fade*smoothstep(5.1,8.,d)*smoothstep(5.5,9.,length(from_eye));
   if(variant==7.)size*=.42;
   lookup=(vec2(mod(variant,4.),floor(variant/4.))+UV)*vec2(.25,.5);
   if(layer==3){
@@ -82,6 +82,9 @@ void fragment(){
   if(layer<2)f=texture(flowers,lookup);else f=texture(trees,lookup);
   if(f.a<.44)discard;
   c*=f.rgb;
+  float temperate=1.-smoothstep(1320.,1360.,world_z);
+  if(layer==2)c=mix(c,c*vec3(.72,.94,.93)+vec3(.015,.086,.117),temperate);
+  else c=mix(c,c*vec3(.72,.92,.93)+vec3(.055,.097,.152),temperate*(1.-smoothstep(.42,.86,c.r)));
  }
  ALBEDO=mist(c*lighting,length(VERTEX),world_z);
 }

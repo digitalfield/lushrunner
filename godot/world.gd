@@ -32,7 +32,9 @@ func _ready():
  eye.current=true
  var sky=QuadMesh.new()
  sky.size=Vector2(2,2)
- instance(sky,material("horizon"))
+ var atmosphere=material("horizon")
+ atmosphere.set_shader_parameter("cloud_bank",preload("res://clouds.png"))
+ instance(sky,atmosphere)
  var plane=PlaneMesh.new()
  plane.size=Vector2(205,205)
  plane.subdivide_width=163
