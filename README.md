@@ -6,6 +6,8 @@ Follow a glowing traveller across 25 chapters, from the flower fields to the sno
 
 Open **index.html** in a modern browser. The page contains the game, graphics and audio. No build step or network connection is required. For local hosting, run `python3 -m http.server 8000 --bind 127.0.0.1` and visit http://127.0.0.1:8000/.
 
+Each new journey draws a different trail, with winding paths, hidden keepsakes and changing encounters. Saves remember the route. Older saves retain their original paths.
+
 Progress lives in browser storage. Keep using the same browser and address to return to your saves.
 
 | Action | Desktop |
