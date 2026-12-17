@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {fresh,price,trade,travel,advance} from './world.js';
+test('buy and sell conserve credits and cargo',()=>{const s=fresh(),p=price(s,'Herbs');trade(s,'Herbs',1);assert.equal(s.credits,250-p);assert.equal(s.inventory.Herbs,1);trade(s,'Herbs',-1);assert.equal(s.credits,250);assert.equal(s.inventory.Herbs,0);});
+test('travel costs credits and advances time',()=>{const s=fresh();travel(s,'harbor');assert.equal(s.location,'harbor');assert.equal(s.day,2);assert.equal(s.credits,240);});
+test('invalid actions are rejected',()=>{const s=fresh();assert.throws(()=>travel(s,'bazaar'));assert.throws(()=>trade(s,'Herbs',-1));s.credits=0;assert.throws(()=>trade(s,'Herbs',1));});
+test('market replenishes',()=>{const s=fresh();s.stock.grove.Herbs=0;advance(s);assert.equal(s.stock.grove.Herbs,2);});
