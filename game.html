@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LUSHRUNNER</title><style>
+*{box-sizing:border-box}body{margin:0;background:#101a16;color:#e5f3e9;font:16px system-ui,sans-serif}header,main{max-width:1100px;margin:auto;padding:24px}h1{letter-spacing:.18em;color:#a8f58a;margin:0}header p{letter-spacing:.12em;color:#9bb5a5}main{display:grid;grid-template-columns:1fr 2fr;gap:20px}section{background:#192820;border:1px solid #355342;border-radius:12px;padding:18px;overflow:auto}nav{display:grid;gap:10px}button{background:#294b35;color:#efffea;border:1px solid #69976d;border-radius:6px;padding:9px;cursor:pointer}button:disabled{opacity:.45;cursor:default}button:focus-visible{outline:3px solid #e5d77b}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid #355342}td button{margin:2px}#log{min-height:2em;color:#c3e7aa}@media(max-width:760px){main{grid-template-columns:1fr;padding:12px}section{padding:10px}}
+</style></head><body><header><h1>LUSHRUNNER</h1><p>OPEN WORLD &amp; MARKETS UPDATE</p></header><main><section><h2>World map</h2><p id="status" role="status"></p><nav id="world" aria-label="Travel destinations"></nav></section><section><h2 id="district"></h2><p id="stats"></p><table><thead><tr><th>Commodity</th><th>Price</th><th>Stock</th><th>Owned</th><th>Trade</th></tr></thead><tbody id="market"></tbody></table><p id="log" role="status"></p><button id="wait">Wait one day</button> <button id="reset">Reset game</button></section></main><script>
+const goods=['Herbs','Fruit','Textiles','Tools','Crystals'];
+const districts={grove:{name:'Emerald Grove',links:['harbor','ridge'],base:[8,12,30,38,65]},harbor:{name:'Verdant Harbor',links:['grove','bazaar'],base:[16,22,18,28,50]},ridge:{name:'Sunstone Ridge',links:['grove','bazaar'],base:[20,25,35,24,22]},bazaar:{name:'Canopy Bazaar',links:['harbor','ridge'],base:[24,30,26,45,48]}};
+function fresh(){return {version:1,day:1,credits:250,location:'grove',inventory:Object.fromEntries(goods.map(g=>[g,0])),stock:Object.fromEntries(Object.keys(districts).map(id=>[id,Object.fromEntries(goods.map(g=>[g,12]))]))};}
+function price(s,g){const i=goods.indexOf(g);return Math.max(1,Math.round(districts[s.location].base[i]*(1+0.18*Math.sin(s.day*1.7+i*2+Object.keys(districts).indexOf(s.location)))));}
+function advance(s){s.day++;for(const market of Object.values(s.stock))for(const g of goods)market[g]=Math.min(20,market[g]+2);}
+function travel(s,id){if(!districts[s.location].links.includes(id)||s.credits<10)throw Error('Travel unavailable');s.credits-=10;s.location=id;advance(s);return 'Arrived at '+districts[id].name;}
+function trade(s,g,n){if(!goods.includes(g)||![1,-1].includes(n))throw Error('Invalid trade');const p=price(s,g),stock=s.stock[s.location];if(n===1&&(s.credits<p||stock[g]<1||Object.values(s.inventory).reduce((a,b)=>a+b,0)>=30))throw Error('Cannot buy');if(n===-1&&s.inventory[g]<1)throw Error('Cannot sell');s.credits-=n*p;s.inventory[g]+=n;stock[g]-=n;return (n===1?'Bought ':'Sold ')+g+' for '+p+' credits.';}
+const key='lushrunner-open-world-v1';
+let state=fresh();
+try {const saved=JSON.parse(localStorage.getItem(key));if(saved?.version===1&&districts[saved.location])state=saved;}catch{}
+const el=id=>document.getElementById(id);
+function button(label,fn,disabled=false){const b=document.createElement('button');b.textContent=label;b.disabled=disabled;b.onclick=fn;return b;}
+function act(fn){try{const message=fn(state);el('log').textContent=message;render();}catch(e){el('log').textContent=e.message;}}
+function render(){
+try{localStorage.setItem(key,JSON.stringify(state));}catch{}
+el('district').textContent=districts[state.location].name;
+el('status').textContent='Travel costs 10 credits and one day.';
+el('stats').textContent='Day '+state.day+' | Credits '+state.credits+' | Cargo '+Object.values(state.inventory).reduce((a,b)=>a+b,0)+'/30';
+el('world').replaceChildren(...Object.entries(districts).map(([id,d])=>button(d.name+(id===state.location?' • Current':districts[state.location].links.includes(id)?' • 10 cr':' • Unreachable'),()=>act(s=>travel(s,id)),!districts[state.location].links.includes(id)||state.credits<10)));
+el('market').replaceChildren(...goods.map(g=>{const row=document.createElement('tr');const p=price(state,g);for(const v of [g,p,state.stock[state.location][g],state.inventory[g]]){const c=document.createElement('td');c.textContent=v;row.append(c);}const c=document.createElement('td');c.append(button('Buy',()=>act(s=>trade(s,g,1)),state.credits<p||state.stock[state.location][g]===0||Object.values(state.inventory).reduce((a,b)=>a+b,0)>=30),button('Sell',()=>act(s=>trade(s,g,-1)),!state.inventory[g]));row.append(c);return row;}));
+}
+el('wait').onclick=()=>act(s=>{advance(s);return 'A new market day begins.';});
+el('reset').onclick=()=>{if(confirm('Erase your current progress?')){state=fresh();el('log').textContent='New game started.';render();}};
+render();
+</script></body></html>
