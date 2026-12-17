@@ -4,11 +4,7 @@ Follow a glowing traveller across 25 chapters, from the flower fields to the sno
 
 ## Play
 
-Serve this directory over HTTPS or run `python3 -m http.server 8000 --bind 127.0.0.1` and visit http://127.0.0.1:8000/. Keep **godot-web/** alongside **index.html**. The smaller Pages archive retrieves missing runtime chunks from GitHub and needs internet access. The separate **LUSHRUNNER.html** build embeds the runtime for offline play.
-
-Choose a landscape in Settings. Automatic chooses Performance on software renderers and moves to it if Godot remains slow after reducing detail. Performance uses the Godot tree, flower and cloud artwork in the canvas painter. Godot 4.8 forces the WebGL 2 landscape. Classic keeps the original look. The complete original browser game is also preserved at [b13934b](https://github.com/digitalfield/lushrunner/blob/b13934bb6327458f07a8300dfa24e3c4819eef6b/index.html).
-
-In Godot mode, the engine renders the scenery and gates. The browser retains movement, interactions, saves, audio, character sprites and UI. See [the Godot project](godot/README.md) for the material audit and rebuild steps.
+Open **index.html** in a modern browser. The page contains the game, graphics and audio. No build step or network connection is required. For local hosting, run `python3 -m http.server 8000 --bind 127.0.0.1` and visit http://127.0.0.1:8000/.
 
 Each new journey draws a different trail, with winding paths, hidden keepsakes and changing encounters. Saves remember the route. Older saves retain their original paths.
 

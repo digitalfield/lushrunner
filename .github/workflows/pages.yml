@@ -23,7 +23,6 @@ jobs:
         run: |
           mkdir -p public
           cp index.html style.css game.js world.js game.html public/
-          cp -r godot-web public/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
