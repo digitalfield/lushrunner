@@ -101,10 +101,13 @@ func _process(_delta):
  eye.rotation.y=-p[6]
  eye.set_frustum(near*h/p[7],Vector2(0,near*(p[8]-.5*h)/p[7]),near,180)
  var lean=float(p[15])<.66
+ var near_gate=false
  for i in gate_set.size():
   var gate=gate_set[i]
   var dist=absf(gate.position.z+p[12])
   gate.visible=dist<110.
+  if dist<40.:near_gate=true
+ sun.shadow_enabled=near_gate and !lean
  sun.directional_shadow_mode=DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if lean else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
  sun.directional_shadow_max_distance=20. if lean else 44.
  $Ground.visible=!lean
@@ -119,10 +122,14 @@ func _process(_delta):
   m.set_shader_parameter("haze",float(p[13]))
  for patch in patches:
   var count=int(patch[1]*clampf(p[14],.32,1))
-  if patch[2]==2:count=485 if lean else patch[1]
+  if patch[2]==2:count=patch[1]
   if patch[2]==3:count=0 if lean else patch[1]
   if lean and patch[2]==4:count=0
-  if patch[0].visible_instance_count!=count:patch[0].visible_instance_count=count
+  if patch[2]==4:
+   if patch[0].visible_instance_count!=count:patch[0].visible_instance_count=count
+  else:
+   for section in patch[0]:
+    section[0].visible=section[1]<count
 
 # Each patch is a single instanced draw. Distribution wraps in world coordinates.
 func batch(mesh,layer,total,radius):
@@ -131,6 +138,40 @@ func batch(mesh,layer,total,radius):
  mat.set_shader_parameter("radius",float(radius))
  mat.set_shader_parameter("flowers",load("res://flowers.png"))
  mat.set_shader_parameter("trees",load("res://trees.png"))
+ # Bake billboard data into indexed quads. This avoids thousands of tiny
+ # instanced draws on WebGL drivers with slow instancing emulation.
+ if layer!=4:
+  var sections=[]
+  var first=0
+  while first<total:
+   var count=mini(total-first, total if layer>=2 else 768)
+   var vertices=PackedVector3Array()
+   var uv=PackedVector2Array()
+   var cells=PackedVector2Array()
+   var traits=PackedColorArray()
+   var indices=PackedInt32Array()
+   for j in count:
+    var cell=Vector2(randf(),randf())
+    var variation=Color(randf(),randf(),0,1)
+    for corner in [Vector2.ZERO,Vector2.RIGHT,Vector2.ONE,Vector2.DOWN]:
+     vertices.append(Vector3(corner.x-.5,.5-corner.y,0))
+     uv.append(corner)
+     cells.append(cell)
+     traits.append(variation)
+    for offset in [0,1,2,0,2,3]:indices.append(j*4+offset)
+   var arrays=[]
+   arrays.resize(Mesh.ARRAY_MAX)
+   arrays[Mesh.ARRAY_VERTEX]=vertices
+   arrays[Mesh.ARRAY_TEX_UV]=uv
+   arrays[Mesh.ARRAY_TEX_UV2]=cells
+   arrays[Mesh.ARRAY_COLOR]=traits
+   arrays[Mesh.ARRAY_INDEX]=indices
+   var batch_mesh=ArrayMesh.new()
+   batch_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+   sections.append([instance(batch_mesh,mat),first])
+   first+=count
+  patches.append([sections,total,layer])
+  return
  var mm=MultiMesh.new()
  mm.transform_format=MultiMesh.TRANSFORM_3D
  mm.use_custom_data=true

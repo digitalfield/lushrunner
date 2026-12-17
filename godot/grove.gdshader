@@ -10,10 +10,17 @@ varying float world_z;
 varying vec2 lookup;
 varying float lighting;
 void vertex(){
- vec4 r=INSTANCE_CUSTOM;
+ vec4 r=layer==4?INSTANCE_CUSTOM:vec4(UV2,COLOR.rg);
  vec2 cell=vec2(r.xy)*radius*2.+vec2(salt*.21,salt*.74);
  vec2 p=focus+mod(cell-focus+radius,radius*2.)-radius;
  float d=length(p-focus);
+ // Cull by the projected horizontal span before terrain sampling or wind.
+ vec2 eye_delta=p-CAMERA_POSITION_WORLD.xz*vec2(1.,-1.);
+ vec2 right2=INV_VIEW_MATRIX[0].xz*vec2(1.,-1.);
+ float depth=dot(eye_delta,vec2(-right2.y,right2.x));
+ float margin=layer<2?.95:(layer==4?17.:6.);
+ bool visible_patch=depth > -margin && abs(dot(eye_delta,right2)) < max(0.,depth)/PROJECTION_MATRIX[0][0]+margin;
+ if(visible_patch && d<radius){
  float road=abs(p.x-path_at(p.y));
  float size_fade=1.-smoothstep(.76,1.,d/radius);
  float snow=smoothstep(1920.,1940.,p.y);
@@ -27,7 +34,7 @@ void vertex(){
  if(layer==4){
   float ledge=smoothstep(8.,15.,road);
   float scale=(.14+r.w*.43+ledge*r.z*r.z*(1.55+sand*6.))*size_fade;
-  if(road<2.1||r.z<.37||d<2.8)hidden=true;
+  if(road<2.1||r.z<.37)hidden=true;
   local*=scale*vec3(1.9,.48+ledge*(.69+2.2*sand),1.4);
   local.x+=local.y*.21;
   local.y+=sin(local.x*2.)*.12;
@@ -51,9 +58,9 @@ void vertex(){
   if(jungle>.5)variant=floor(r.w*2.);
   if(snow>.5)variant=4.+step(.62,r.w);
   if(sand>.5)variant=6.+step(.44,r.w);
-  if(road<7.3||d<5.1||length(from_eye)<5.5||r.w<.52*sand)hidden=true;
+  if(road<7.3||r.w<.52*sand)hidden=true;
   if(r.w<.28-.27*jungle-.17*snow)hidden=true;
-  float size=(5.2+r.z*r.z*4.7+jungle*3.8)*size_fade*smoothstep(5.1,8.,d)*smoothstep(5.5,9.,length(from_eye));
+  float size=(5.2+r.z*r.z*4.7+jungle*3.8)*size_fade;
   if(variant==7.)size*=.42;
   lookup=(vec2(mod(variant,4.),floor(variant/4.))+UV)*vec2(.25,.5);
   if(layer==3){
@@ -67,7 +74,10 @@ void vertex(){
   if(snow>.5)paint=vec3(.94,1.,1.05);
   lighting=.79+.41*(1.-UV.y);
  }
- VERTEX=hidden?vec3(0.,-500.,0.):vec3(p.x,h,-p.y)+local;
+ VERTEX=hidden?CAMERA_POSITION_WORLD:vec3(p.x,h,-p.y)+local;
+ }else{
+  VERTEX=CAMERA_POSITION_WORLD;
+ }
 }
 void fragment(){
  vec3 c=paint;
@@ -81,6 +91,7 @@ void fragment(){
   vec4 f;
   if(layer<2)f=texture(flowers,lookup);else f=texture(trees,lookup);
   if(f.a<.44)discard;
+  if(layer==2 && -VERTEX.z<1.05 && -VERTEX.z<.18+.87*fract(52.982*fract(dot(floor(FRAGCOORD.xy),vec2(.06711,.00584)))))discard;
   c*=f.rgb;
   float temperate=1.-smoothstep(1320.,1360.,world_z);
   if(layer==2)c=mix(c,c*vec3(.72,.94,.93)+vec3(.015,.086,.117),temperate);
