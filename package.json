@@ -1,1 +1,13 @@
-{"name":"lushrunner","version":"0.1.0","private":true,"type":"module","scripts":{"test":"node --test"}}
+{
+  "name": "lushrunner",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "test:journey": "node tests/run.cjs gameplay && node tests/run.cjs wildlife && node tests/run.cjs garden"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.100"
+  }
+}
