@@ -18,3 +18,7 @@ Run `python -m http.server 8000` and visit http://localhost:8000.
 ## Status
 
 Initial standalone prototype, not a verified port of any previous LUSHRUNNER implementation. All currency is fictional. No backend or multiplayer.
+
+## Standalone edition
+
+Download `game.html` and open it in a modern browser. All game code and styles are embedded; no server or internet connection is required. Local saves depend on browser support.
