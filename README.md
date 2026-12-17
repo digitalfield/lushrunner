@@ -21,7 +21,16 @@ Progress lives in browser storage. Keep using the same browser and address to re
 | Play music or rest, change instruments | P, I |
 | Fullscreen, pause | F, Escape |
 
-On touch screens, drag on the left to move and on the right to look. Use the buttons for jumping, sprinting and nearby activities. To return to drag-only camera controls on desktop, turn off **Free mouse orbit** in Settings.
+On mobile, drag the left thumbstick to steer and walk or run. Swipe on the right to look around. Tap Sprint to toggle it, Jump to leap, and ◎ to centre the camera. Nearby actions appear within thumb reach. To return to drag-only camera controls on desktop, turn off **Free mouse orbit** in Settings.
+
+## Weather on the trail
+
+Each new journey has a different forecast that follows the landscape, including in free roam. Expect passing showers, mist, distant thunder, amber haze and snow. The forecast is saved with your progress.
+
+- Open the Guide and look for a stall marked Rain or Storm. Visit the vendor during wet weather to buy a raincoat for three coins.
+- The traveller puts it on outside, takes it off when the weather clears and wears it again automatically. One purchase lasts the whole journey.
+- The single warm light at the heart brightens with food, discoveries, coins and chapter progress.
+- In Settings, Reduced motion removes storm flashes. Turning off Weather and particles clears the skies and puts the coat away.
 
 ## Beyond the trail
 
@@ -34,6 +43,6 @@ On touch screens, drag on the left to move and on the right to look. Use the but
 
 The main game is the self-contained HTML, CSS and JavaScript in **index.html**. Shared rendering functions are registered in `startPainter` for the worker and also run on the main thread. The separate trading prototype in **game.html** has its own assets and tests.
 
-Use Node.js 22 or newer. Run `npm test` for the original world tests. Run `npm install` and `npm run test:journey` for the canvas regression suites covering progression, shops, saves, NPC placement, fishing, planting, gait cycles, character gestures, mounts, instruments, meditation and sampled cinematics. Check sound, touch input and fullscreen in a browser.
+Use Node.js 22 or newer. Run `npm test` for the original world tests. Run `npm install` and `npm run test:journey` for the canvas regression suites covering progression, shops, saves, NPC placement, fishing, planting, gait cycles, character gestures, mounts, instruments, meditation, sampled cinematics, weather spacing and raincoat purchases. Check sound, touch input and fullscreen in a browser.
 
 The Pages workflow publishes the root game on pushes to main. **LUSHRUNNER_GitHub_Pages.zip** contains the standalone game and its icons.
