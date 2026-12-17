@@ -1,10 +1,12 @@
 # LUSHRUNNER — Open World & Markets Update
 
-A browser-based open-world trading game prototype. Explore districts, buy and sell commodities, and build your trading capital.
+A cosy game where you explore, meditate and travel through different areas to reach the ultimate goal.
+
+The creative direction focuses on peaceful exploration, mindfulness and personal discovery. Meditation and the ultimate goal are planned gameplay features; the current prototype implements travel and markets.
 
 ## Run locally
 
-Open `index.html` in a modern browser, or run `python -m http.server 8000` and visit http://localhost:8000.
+Run `python -m http.server 8000` and visit http://localhost:8000.
 
 ## Features
 
