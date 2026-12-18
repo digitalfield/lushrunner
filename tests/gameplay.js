@@ -43,3 +43,26 @@ init();play();openBook();$('districts').children[7].children[1].onclick();assert
 for(let j=0;j<27000&&route;j++)update(.02);
 assert(nearShop&&level===0&&roaming);openBook();$('toTrail').onclick();for(let j=0;j<32000&&level===0;j++)update(.02);
 assert.equal(level,1);console.log('Round trip from start to snow market and first gate OK');
+
+// Narration reveals whole words, holds the complete line and fades before advancing.
+{
+ const el=$('words'),line=chapters[0][0],duration=captionSpan(line);
+ age=1;clock=0;queue=[line,'Next'];
+ storyFooter('Move',true,.1);
+ assert.equal(clock,0);
+ storyFooter(line,false,.1);
+ assert.equal(el.cue.count,1);
+ assert.equal(el.cue.nodes[0].textContent,'My');
+ storyFooter(line,false,.2);
+ assert.equal(el.cue.count,2);
+ clock=duration-1.8;storyFooter(line,false,0);
+ assert.equal(el.cue.nodes.map(s=>s.textContent).join(''),line);
+ assert(el.cue.nodes.every(s=>s.style.opacity==='1'));
+ assert.equal(el.style.opacity,1);
+ storyFooter(line,false,1.4);
+ assert(Math.abs(el.style.opacity-.5)<1e-6);
+ storyFooter(line,false,.41);
+ assert.equal(el.style.opacity,0);assert.equal(queue[0],'Next');
+ storyFooter(queue[0],false,.1);assert.equal(el.cue.nodes.length,1);
+ console.log('Caption reveal, hold and fade passed')
+}
