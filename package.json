@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "test:journey": "node tests/run.cjs gameplay && node tests/run.cjs wildlife && node tests/run.cjs garden && node tests/run.cjs animation && node tests/run.cjs weather && node tests/run.cjs routes"
+    "test:journey": "node tests/run.cjs gameplay && node tests/run.cjs wildlife && node tests/run.cjs garden && node tests/run.cjs animation && node tests/run.cjs weather && node tests/run.cjs routes && node tests/run.cjs fireside && node tests/run.cjs orbit"
   },
   "devDependencies": {
     "@napi-rs/canvas": "0.1.100"

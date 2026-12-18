@@ -44,6 +44,14 @@ Each new journey has a different forecast that follows the landscape, including 
 - At any market, sell one fish for two coins or three fish for one gold bar. Fruit, bread and desserts give different colours and strengths of light for 60, 100 and 150 seconds respectively.
 - Check the Guide for your catch, planted trees and nine honours. Select **Return to arch** to resume the story.
 
+## Bars and fireside activities
+
+Open Guide and pick a destination labelled Bar to walk there. Use E or tap the bar name when close. Each region has two bars. Buy beer for one coin, cider for three coins or wine for one gold bar. Food, fish trading and their achievements remain separate.
+
+Choose Fireside activities for a free lantern commission or a glowstone cave walk. Complete the frame steps in order. Tap panes to rotate them and swap pairs to match the requested pattern. Rhythm mode adds an optional timing bonus. Each host remembers completed lanterns and hangs up to five on the bar.
+
+In the cave, move one square at a time toward the flag. Your pack holds three glowstones. You can undo steps, roll a new map or return to the fire without losing any money. The 14-step and 10-step routes offer extra coins. Completed rewards and trust are saved. Unfinished puzzles reset when you leave.
+
 ## Development
 
 The main game is the self-contained HTML, CSS and JavaScript in **index.html**. Shared rendering functions are registered in `startPainter` for the worker and also run on the main thread. The separate trading prototype in **game.html** has its own assets and tests.
