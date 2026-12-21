@@ -16,10 +16,10 @@ assert.deepEqual([level,z,coins,gold,keeps[0].taken,held],[14,4144,1,1,true,1]);
 checkpoint();restore(saved('auto'));assert.deepEqual([level,z,coins,gold],[14,4144,1,1]);
 for(const seed of [2,5]){
  init({routeKey:seed,villageSeed:seed});play();muted=true;
- keys={KeyW:true,ShiftLeft:true};if(seed===5)mounted=25;
+ keys={KeyW:true,ShiftLeft:true};if(seed===5)mounted=25;else flightControl();
  for(let i=0;i<63000&&level<50;i++)update(.02);
  assert.equal(level,50);assert(gold>100&&coins>1300);assert.equal(lift,seed===5?0:2.55);
- keys={};for(let i=0;i<90;i++)update(.02);assert.equal(lift,0)
+ keys={};if(pivot.air)flightControl();for(let i=0;i<90;i++)update(.02);assert.equal(lift,0)
 }
 init();play();muted=true;
 for(const [region,b] of [50,7000,12000,18000].entries()){

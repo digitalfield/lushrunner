@@ -17,7 +17,7 @@ for(let speed of [0,1.65,7,14,-7]){
  for(let n=0;n<18;n++){stride=n*tau/18;paintWorldIf(n%6===0);if(n%6===0)frameFile('run'+speed+'-'+n)}
 }
 function paintWorldIf(all){if(all)paintWorld();else runner()}
-v=sprint=0;keys.Space=true;for(let n=0;n<68;n++){update(1/60);paintWorldIf(n%14===0)}assert(!lift);
+v=sprint=0;window.onkeydown({code:"KeyJ"});for(let n=0;n<68;n++){update(1/60);paintWorldIf(n%14===0)}assert(!lift);
 for(let kind of [2,4,5]){
  let animal=animals.find(o=>o.kind===kind);x=animal.a+2;z=animal.b-1;yaw=0;orbit=1.2;steed=animal;
  for(let up of [true,false]){

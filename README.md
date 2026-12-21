@@ -13,7 +13,9 @@ Progress lives in browser storage. Keep using the same browser and address to re
 | Action | Desktop |
 | --- | --- |
 | Move and steer | W A S D or arrow keys |
-| Walk, sprint, jump | Hold X, hold Left Shift, Space |
+| Walk, sprint, jump | Hold X, hold Left Shift, J |
+| Take off or land on foot | Tap Space |
+| Show or put away a keepsake, cycle items | V, Shift + V |
 | Look around | Move the mouse, scroll to zoom, C to centre |
 | Open the Wayside Guide | B |
 | Plant, cast or reel | T |
@@ -23,13 +25,27 @@ Progress lives in browser storage. Keep using the same browser and address to re
 | Play music or rest, change instruments | P, I |
 | Fullscreen, pause | F, Escape |
 
-On mobile, drag the left thumbstick to steer and walk or run. Swipe on the right to look around. Tap Sprint to toggle it, Jump to leap, and ◎ to centre the camera. Nearby actions appear within thumb reach. To return to drag-only camera controls on desktop, turn off **Free mouse orbit** in Settings.
+On mobile, drag the left thumbstick to steer and walk or run. Swipe on the right to look around. Tap Sprint to toggle it and ◎ to centre the camera. Tap Fly to lift off and Land to touch down. When riding, the same button becomes Jump. Nearby actions appear within thumb reach. To return to drag-only camera controls on desktop, turn off **Free mouse orbit** in Settings.
 
 ## The long trail
 
 The 50 arches span 20.04 km before bends and detours. Sprint along either lane for a speed boost. Release the steering keys near the centre of a lane for gentle steering assistance. Steer into the fork for bonus coins and gold. The full route has 2,050 coins, 200 gold bars and 150 keepsakes. Guided runs follow the main lane. Return for the other lane in free roam.
 
-From chapter 46, sprint on foot with at least four points of light (a coin is one point and a gold bar is five) to fly. Release Sprint to land. Dismount first. Flight is available during the story.
+Tap Space on foot to fly from the beginning of the journey, in free roam or after the ending. Tap again to land. Steer normally, sprint to fly faster and release movement to hover. Space also jumps while riding. Dismount to fly.
+
+## Optional quests
+
+Open Guide (B) and expand **Optional quests**. Each region has six quests. Pin any unfinished quest for a compass arrow, distance and instructions. Selecting the pinned quest again clears it. Nearby hints can be switched off independently. No quest is needed to enter an arch.
+
+- Gather wandering lights on the ground or fly through star hoops in sequence.
+- Walk up to a postbox and use T or its touch prompt to take a letter. Deliver it to the second postbox. Light the lanterns the same way.
+- Play eight beats beside the singing reeds or take out a toy or trinket at a memory shrine.
+
+Each quest grants eight coins and one gold bar once. Progress, the pinned quest and hint preference are saved. After an excursion use **Return to arch** in the Guide to rejoin the story.
+
+## Keepsakes in the world
+
+Follow turquoise butterflies away from the trail to find toys and trinkets. On foot, press V or tap **Keepsake** to bring out the selected item. Walk around with it, orbit the camera, or press Shift + V or tap **Next** to change it. Press V again or tap **Put away** to stow it. To pick a specific object, open the pause menu, choose **Keepsakes**, browse the chapters and select a collected item. Poems remain in the album.
 
 The Guide tracks four favours. Plant three trees in the valley, water three flowers in the forest, catch three fish in the desert and perform eight beats on each of the three instruments in the snow. Each completed favour earns 12 coins and one gold bar. Use P to collect an instrument, then P away from a campfire to perform. Use I between performances to change instruments.
 
