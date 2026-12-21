@@ -33,6 +33,21 @@ The 50 arches span 20.04 km before bends and detours. Sprint along either lane f
 
 Tap Space on foot to fly from the beginning of the journey, in free roam or after the ending. Tap again to land. Steer normally, sprint to fly faster and release movement to hover. Space also jumps while riding. Dismount to fly.
 
+## Sky trails
+
+Each chapter has a flight-only detour. Tap Space or Fly, then steer towards the coloured coins on either side of the road. Once aligned, sprint without steering for gentle assistance. Each route curves out to a winged cup and leads back towards the next arch.
+
+| Sky pickup | Added to your purse |
+| --- | --- |
+| Moon coin | 2 coins |
+| Rose coin | 3 coins |
+| Sun coin | 5 coins |
+| Gold feather | 1 gold bar |
+| Twin ingots | 2 gold bars |
+| Winged cup | 10 coins and 2 gold bars |
+
+There are 50 cups and 1,000 other aerial pickups. These rewards brighten the traveller and are tracked separately from the ground trail totals. Open **Guide → Winged cups** to check which chapters still have a trophy. Revisit missed trails in free roam. Each pickup pays once per journey.
+
 ## Optional quests
 
 Open Guide (B) and expand **Optional quests**. Each region has six quests. Pin any unfinished quest for a compass arrow, distance and instructions. Selecting the pinned quest again clears it. Nearby hints can be switched off independently. No quest is needed to enter an arch.

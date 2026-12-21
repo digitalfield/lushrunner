@@ -141,7 +141,10 @@ body:has(#home:not([hidden])) #musicCaption{display:inline;font-size:9px;letter-
 #listen{margin-top:10px;font-size:10px}#listen:disabled{opacity:.6;cursor:default}
 @media(max-width:680px){#guide{top:10%;width:93px}#flash{top:24%}}
 @media(max-height:500px){#guide{top:1%;width:84px}#flash{top:23%}}
-#mist{background:#06162a}#full{font:23px Arial}
+#mist{background:#06162a}#tools #full{display:grid;place-items:center;padding:0;line-height:0}
+#full svg{display:block;pointer-events:none}
+#full path+path,#full[aria-pressed="true"] path:first-child{display:none}
+#full[aria-pressed="true"] path+path{display:block}
 #trailActions{position:absolute;left:3%;top:32%;display:flex;gap:5px;pointer-events:auto}
 #trailActions button{padding:9px 13px;font:14px Georgia;background:#092637c9;border:1px solid #eddf9b80;color:#fff5c4}
 #chapterCard{position:absolute;left:10%;width:80%;top:19%;color:#fff8da;font:italic clamp(23px,3.3vw,45px) Georgia;text-shadow:0 1px 5px #173042,0 0 20px #122739}
@@ -322,11 +325,11 @@ body:has(#pad:not([hidden])) #stick{opacity:0}
 <footer><button class="go" id="begin">Begin journey &nbsp; ✧</button><i>Headphones recommended</i></footer></section>
 <section id="hud" hidden><div id="stick"></div><button id="fieldKey" hidden></button><div id="honour" role="status" hidden></div><span id="rate"  hidden></span><div id="location"><b id="place"></b><div id="marks"></div><div id="loot"><span id="coins" title="Coins"></span><span id="gold" title="Gold bars"></span></div><button id="atlasKey" aria-label="Wayside guide and shops (B)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 4l7-2 6 3 7-2v17l-7 2-6-3-7 2zM9 2v17m6-14v17"/></svg><span id="guideLabel">Guide</span></button></div><div id="route" hidden></div><canvas id="guide" width="256" height="208" hidden aria-label="Direction to the next arch"></canvas><div id="flash"></div><footer id="words"></footer><aside id="chapterCard" hidden></aside><div id="trailActions"><button id="showKeep" hidden></button><button id="cycleKeep" hidden>Next ✧</button><button id="action" hidden></button><button id="selectTune" title="Change instrument (I)" aria-label="Change instrument" hidden>♫ ↻</button></div><button id="touchLook" aria-label="Centre camera">◎</button><div id="nearby"><button id="ride" hidden></button><button id="sit" hidden></button><button id="talk" class="go" hidden></button></div><button aria-pressed="false" id="dash">Sprint</button><button id="rise">Fly</button><aside id="questHint" hidden><span id="questName"></span><small id="questStep"></small></aside></section>
 <div id="pad" hidden><div id="knob"></div></div>
-<div id="screenNote" role="status" hidden></div><nav id="tools"><button id="full" title="Fullscreen (F)" aria-label="Toggle fullscreen">⛶</button><button id="auto" hidden aria-label="Toggle guided run" title="Guided run (G)">➤</button><button id="sound" aria-label="Toggle sound"><span id="musicCaption">Play music</span><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"><path d="M3 10V14M7 6V18M12 3V21M17 8V16M21 10V14"/><path id="slash" d="M2 2L22 22" opacity="0"/></svg></button><button id="menu" aria-label="Menu" title="Menu">☰</button></nav>
+<div id="screenNote" role="status" hidden></div><nav id="tools"><button id="full" title="Fullscreen (F)" aria-label="Toggle fullscreen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4H9 M15 4H20V9 M20 15V20H15 M9 20H4V15"/><path d="M9 4V9H4 M20 9H15V4 M15 20V15H20 M4 15H9V20"/></svg></button><button id="auto" hidden aria-label="Toggle guided run" title="Guided run (G)">➤</button><button id="sound" aria-label="Toggle sound"><span id="musicCaption">Play music</span><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"><path d="M3 10V14M7 6V18M12 3V21M17 8V16M21 10V14"/><path id="slash" d="M2 2L22 22" opacity="0"/></svg></button><button id="menu" aria-label="Menu" title="Menu">☰</button></nav>
 <section id="atlas" hidden role="dialog" aria-label="Wayside guide"><div class="sheet">
 <b>Beyond the arches</b><h2>Wayside guide</h2>
 <p>Follow the diamonds to play three chimes, water flowers or release a lantern. Each completed activity earns two coins. Plant seeds off the trail. At a lake, cast and reel when the float glows. Sell fish at food stalls. Look for the lantern-lit bars in each village. Return to the arch to resume the story.</p>
-<details><summary id="questTotal">Local quests</summary><p>Choose any quest for directions. A second tap clears the pin. Each earns eight coins and a gold bar. Your chapter stays open while you explore.</p><button id="hintSwitch"></button><div id="errands"></div></details><div id="record"></div><button id="rainStop" hidden></button><div id="districts"></div><button id="toTrail" class="go">Return to arch</button> <button id="roam">Roam freely</button> <button id="closeAtlas">Close</button>
+<details><summary id="questTotal">Local quests</summary><p>Choose any quest for directions. A second tap clears the pin. Each earns eight coins and a gold bar. Your chapter stays open while you explore.</p><button id="hintSwitch"></button><div id="errands"></div></details><details><summary id="skyRecord">Winged cups</summary><p>Fly off the main trail and follow the coloured coins. Each chapter has one winged cup. Moon, rose and sun coins are worth 2, 3 and 5 coins. Gold feathers grant one bar and twin ingots grant two.</p><b>Chapters with cups to find</b><p id="skyMissing"></p></details><div id="record"></div><button id="rainStop" hidden></button><div id="districts"></div><button id="toTrail" class="go">Return to arch</button> <button id="roam">Roam freely</button> <button id="closeAtlas">Close</button>
 </div></section>
 <section id="market" hidden role="dialog" aria-label="Food market"><div class="sheet" id="counterSheet">
 <b id="host"></b><h2 id="counterName"></h2>
@@ -1025,7 +1028,7 @@ function meditate(dt){
  g.restore()
  }finally{g=original}
 }
-const brightness=()=>1.34*Math.pow(clamp((coins+5*gold)/3050),.32);
+const brightness=()=>1.34*Math.pow(clamp((coins+5*gold+(garden.skyLight||0))/3050),.32);
 let nearest=null,guest=null,saveTimer=0,fromHome=false;
 let stride=0,jumpSpeed=0,bank=0,coins=0,gold=0,burst=0,reward='',tone=0;
 const loot=[];
@@ -1246,7 +1249,53 @@ function groveArt(u,w,k,o){
  g.restore()
 }
 
+function buildSkyTrails(){
+ return gates.map(([endX,end],i)=>{
+  const [startX,start]=gates[i-1]||[0,0],span=end-start,Z=trailPlan.zones[i];
+  const side=-Z.side,reach=32+Z.form*3+Z.pattern*2;
+  const items=[];
+  for(let j=0;j<=20;j++){
+   const f=j/20,b=start+span*(.1+.8*f);
+   const arc=sin(PI*f),sway=(4+Z.pattern)*sin(tau*f*(1+Z.form%2))*arc;
+   const centre=startX+(endX-startX)*smooth01(f);
+   const branch=side*(7+reach*arc+sway);
+   const blend=smooth01(min(f,1-f)*4);
+   const raw=path(b)*(1-blend)+centre*blend+branch;
+   const a=path(b)+side*max(7+18*arc,side*(raw-path(b)));
+   const type=j===10?5:j===5||j===15?3:j===8||j===12?4:(j+i+Z.pattern)%3;
+   items.push({a,b,type,j,i,region:worldAt(b)})
+  }
+  return items
+ })
+}
+function skyLine(b){
+ const items=trailPlan.sky[regionIndex(b)];
+ if(!items||b<items[0].b||b>items[20].b)return Infinity;
+ const f=20*(b-items[0].b)/(items[20].b-items[0].b),j=min(19,floor(f));
+ return items[j].a+(items[j+1].a-items[j].a)*(f-j)
+}
+function trophies(){return garden.sky.filter(mask=>mask&(1<<10)).length}
+function gatherSky(){
+ if(!pivot.air||pivot.fly<.82||mounted>=0)return;
+ const i=regionIndex(z),items=trailPlan.sky[i];if(!items)return;
+ for(const o of items){
+  const bit=1<<o.j;
+  if(garden.sky[i]&bit||abs(z-o.b)>3.6||gap(o)>3.45)continue;
+  garden.sky[i]|=bit;
+  const coin=[2,3,5,0,0,10][o.type],bar=[0,0,0,1,2,2][o.type];
+  garden.earnings+=coin;garden.bars+=bar;garden.skyLight+=coin+5*bar;
+  const name=['Moon coin','Rose coin','Sun coin','Gold feather','Twin ingots','Winged cup'][o.type];
+  reward=name+(coin?'  ·  +'+coin+' coins':'')+(bar?'  ·  +'+bar+' gold':'');
+  burst=1.45;garden.pulse=1.3;pickup(!!bar);
+  if(o.type===5){
+   reward+='  ·  '+trophies()+' / 50';burst=3.2;
+   if(!muted)[0,2,4,7,8].forEach((n,j)=>note(scale[n],3,.07,.13*j))
+  }
+  checkpoint()
+ }
+}
 function gather(){
+ gatherSky();
  const lo=45*regionIndex(z-3),hi=min(loot.length,45*(1+regionIndex(z+3)));
  for(let n=lo;n<hi;n++){
  const item=loot[n];
@@ -1278,7 +1327,7 @@ function gateArrow(dt){
  if(!gate){resetArrow();return}
  const dx=gate[0]-x,dz=gate[1]-z,distance=hypot(dx,dz);
  const heading=wrap(atan2(dx,dz)-yaw),bearing=wrap(heading-orbit);
- const width=min(abs(x-path(z)),abs(x-path(z)-(trailPlan.forks[Math.round(z*2)]||0))),behind=z<(level?gates[level-1][1]:0)-5;
+ const width=min(abs(x-path(z)),abs(x-path(z)-(trailPlan.forks[Math.round(z*2)]||0)),pivot.air?abs(x-skyLine(z)):Infinity),behind=z<(level?gates[level-1][1]:0)-5;
  const away=abs(heading)>1.03||abs(bearing)>1.10||v<-.8&&cos(heading)>.35;
  const lost=behind||width>8.5||dz<0||away||distance<13&&abs(bearing)>.54;
  offRoute=clamp(offRoute+(lost?dt:-dt*2),0,1.2);
@@ -1439,7 +1488,7 @@ let theatre=false,noticeTimer;
 function displayChanged(){
  const on=!!(document.fullscreenElement||document.webkitFullscreenElement);
  const text=on?'Exit fullscreen (F)':theatre?'Leave cinema view (F)':'Fullscreen (F)';
- $('full').textContent=on||theatre?'⤢':'⛶';$('full').title=text;
+ $('full').title=text;
  $('full').setAttribute('aria-label',text);$('full').setAttribute('aria-pressed',String(on||theatre));
  document.body?.classList.toggle('cinemaView',theatre);
  resize()
@@ -1636,6 +1685,9 @@ function openBook(){if(task?.type==='fish')task=null;else if(task)return;
  $('atlas').hidden=false;let list=$('districts');list.replaceChildren();
  questMenu();
  const stop=localStall();visibility("rainStop",!stop);
+ const current=regionIndex(z);
+ label('skyRecord','Winged cups  ·  '+trophies()+' / 50'+(current<50?'  ·  '+(garden.sky[current]&(1<<10)?'Local cup collected':'Local cup '+Math.round(gap(trailPlan.sky[current][10]))+' m away'):''));
+ label('skyMissing',garden.sky.map((mask,i)=>mask&(1<<10)?null:i+1).filter(Boolean).join('  ·  ')||'All cups collected');
  if(stop){
   const btn=$("rainStop");
   btn.textContent='Walk to Rain Shop  ·  '+Math.round(gap(stop))+' m  ·  Food & fish trade';
@@ -2290,6 +2342,21 @@ function questTick(dt){
  if((pivot.hintWait=(pivot.hintWait||0)-dt)>0)return;
  pivot.hintWait=.12;
  // Suppress incidental prompts while following a route. No interaction blocks a gate.
+ if(pivot.air&&!auto&&!route&&garden.pin<0&&!garden.quiet&&!chapterTime){
+  const i=regionIndex(z),items=trailPlan.sky[i];
+  if(items&&!(garden.sky[i]&(1<<10))){
+   const first=items[0],cup=items[10],side=first.a>path(first.b)?'right':'left';
+   if(abs(first.b-z)<36&&abs(x-path(z))<10){
+    label('questName','Sky trail  ·  '+side);
+    label('questStep','Follow the coloured coins to a winged cup');
+    visibility('questHint',false);return
+   }
+   if(abs(x-skyLine(z))<8&&gap(cup)<100){
+    label('questName','Winged cup  ·  '+Math.round(gap(cup))+' m');
+    label('questStep','');visibility('questHint',false);return
+   }
+  }
+ }
  if(!nearest&&garden.pin<0&&!garden.quiet&&!route&&!auto&&!chapterTime&&!activity&&!climb&&!task){
   const spot=trailPlan.games.find(o=>!(garden.bits[o.i]&(1<<o.j))&&abs(o.b-z)<46&&gap(o)<46&&gap(o)>9&&(o.b-z)*cos(yaw)+(o.a-x)*sin(yaw)>0);
   if(spot){
@@ -2321,6 +2388,8 @@ function resetGarden(d){resetSky(d);
  fish:num(p.fish),caught:num(p.caught),income:num(p.income),bars:num(p.bars),food:num(p.food)%25,full:clamp(+p.full||0,0,150),badges:num(p.badges),land:0,pulse:0};
  garden.favours=Array.from({length:4},(_,i)=>clamp(floor(num(p.favours?.[i])),0,3));
  garden.steps=trailPlan.quests.map(q=>min(q.nodes.length,num(p.steps?.[q.id])));
+ garden.sky=gates.map((_,i)=>num(p.sky?.[i])&0x1fffff);
+ garden.skyLight=num(p.skyLight);
  garden.selected=num(p.selected);garden.quiet=!!p.quiet;
  garden.pin=Number.isInteger(p.pin)&&goal(trailPlan.quests[p.pin])?p.pin:-1;
  visibility('questHint',true);
@@ -2462,7 +2531,7 @@ function shiftSky(dt){
  }
 }
 function heart(){
- const light=foodLight().power,pulse=clamp(garden.pulse/2),progress=clamp(level/100+(coins+5*gold)/6100);
+ const light=foodLight().power,pulse=clamp(garden.pulse/2),progress=clamp(level/100+(coins+5*gold+(garden.skyLight||0))/6100);
  const swell=prefs.calm?0:.048*sin(t*2.55);
  const r=.169+.071*progress+.044*light+.036*pulse+swell*.34;
  g.save();g.translate(0,-.423);
@@ -2846,6 +2915,7 @@ function arrangeJourney(key){
  }
  trailPlan.games=makePastimes();
  trailPlan.quests=buildQuests();
+ trailPlan.sky=buildSkyTrails();
  if(routeReady){
   plants.clear();lifeCell.cache=null;pending=null;
   if(painter)painter.postMessage({layout:true,trailPlan,gates,loot,people,animals,pools,groves,detours,keeps,outskirts})
@@ -3362,7 +3432,7 @@ function finishScene(){
  }
  if(shot===25){
   finished=true;queue=[];clock=burst=0;shot=-1;mode='complete';$('movie').hidden=true;
-  $('epilogue').hidden=false;label('result',coins+' / 2050 coins   ·   '+gold+' / 200 gold   ·   '+people.filter(p=>p.met).length+' / 12 songs   ·   '+bonds()+' / 30 animal friends   ·   '+keeps.filter(o=>o.taken).length+' / 150 keepsakes   ·   '+meals+' meals');
+  $('epilogue').hidden=false;label('result',trophies()+' / 50 winged cups   ·   '+coins+' / 2050 coins   ·   '+gold+' / 200 gold   ·   '+people.filter(p=>p.met).length+' / 12 songs   ·   '+bonds()+' / 30 animal friends   ·   '+keeps.filter(o=>o.taken).length+' / 150 keepsakes   ·   '+meals+' meals');
   checkpoint();night(29,true);return
  }
  resize();
@@ -3487,7 +3557,7 @@ function mainMenu(){
  panel('mainpanel',fromHome?'Journey menu':names[level]);
  $('tag').textContent=fromHome?'Lushrunner':'Paused  ·  '+worldNames[worldAt(z)];
  $('memory').textContent=fromHome?'Follow the golden arches across four worlds.':chapters[level].join(' ');
- $('tally').textContent=fromHome?'':coins+'/2050 coins  ·  '+gold+'/200 bars  ·  '+people.filter(p=>p.met).length+'/12 songs  ·  '+bonds()+'/30 animal friends · '+meals+' meals · '+balance()+' coins and '+(gold+garden.bars-barsUsed)+' bars left';
+ $('tally').textContent=fromHome?'':trophies()+'/50 winged cups  ·  '+coins+'/2050 coins  ·  '+gold+'/200 bars  ·  '+people.filter(p=>p.met).length+'/12 songs  ·  '+bonds()+'/30 animal friends · '+meals+' meals · '+balance()+' coins and '+(gold+garden.bars-barsUsed)+' bars left';
  $('resume').textContent=fromHome?'Title screen':'Resume';$('saves').textContent=fromHome?'Load game':'Save / Load';
  $('rest').hidden=false
 }
@@ -3772,7 +3842,12 @@ function update(dt){
  const fly=pivot.air&&mounted<0;
  pivot.fly=clamp((pivot.fly||0)+dt*(fly?.72:-1.1));
  const lane=b=>{const main=path(b),other=main+(trailPlan.forks[Math.round(b*2)]||0);return abs(other-x)<abs(main-x)?other:main};
- const racing=boost&&abs(lane(z)-x)<4.1&&cos(yaw)>.48;
+ const skyRace=pivot.air&&boost&&abs(x-skyLine(z))<4.8&&abs(x-skyLine(z))<abs(x-lane(z))&&cos(yaw)>.45;
+ const racing=boost&&abs(lane(z)-x)<4.1&&cos(yaw)>.48&&!skyRace;
+ if(skyRace&&!turn&&!auto){
+  const ahead=skyLine(z+10);
+  if(Number.isFinite(ahead))turn=clamp(wrap(atan2(ahead-x,10)-yaw)*3.6,-.86,.86)
+ }
  if(racing&&!turn&&!auto&&target&&z>=0&&z<target[1]){
   const offset=lane(z)-path(z),ahead=7+min(4,abs(v)*.16);
   const aim=atan2(path(min(z+ahead,gates.at(-1)[1]))+(abs(offset)>.15?(trailPlan.forks[Math.round((z+ahead)*2)]||0):0)-x,ahead);
@@ -3788,14 +3863,14 @@ function update(dt){
   const distance=route?gap(route):target?abs(target[1]-z):0;
   paceBase=route||target&&z>target[1]+15?7+21*smooth01((distance-10)/75):min(11,paceBase*1.5)
  }if(k.KeyX&&!boost)paceBase=mounted>=0?2.45:1.65;
- if(racing)paceBase*=mounted<0?1.29:1.17;
+ if(racing||skyRace)paceBase*=mounted<0?1.29:1.17;
  paceBase+=pivot.fly*6;
  v+=(go*paceBase*(1+sprint)-v)*(1-exp(-dt*(go?5.7:7)));if((k.Space||rising)&&lift===0&&!pivot.fly){jumpSpeed=5.4;rising=false;k.Space=false}
  const airborne=lift>0;
  if(pivot.fly){lift=2.55*smooth01(pivot.fly);jumpSpeed=0}
  else{jumpSpeed-=13*dt;lift=max(0,lift+jumpSpeed*dt)}
  if(!lift){if(airborne)garden.land=.29;jumpSpeed=0}
- stride+=dt*pacePhase(v,mounted<0?-1:animals[mounted].kind);
+ stride+=dt*(1-smooth01(pivot.fly))*pacePhase(v,mounted<0?-1:animals[mounted].kind);
  x+=v*dt*sin(yaw);z+=v*dt*cos(yaw);gather();proximity();saveTimer+=dt;if(saveTimer>15)checkpoint();
  if(!roaming&&!route&&target&&abs(target[0]-x)<4.35&&abs(target[1]-z)<1.05){
   level++;queue=[...chapters[level]];clock=0;chapterTime=5;resetArrow();
@@ -3890,6 +3965,7 @@ function flora(i,j,far){
   if(tree&&skyState.stops.some(o=>abs(o.a-a)<5&&abs(o.b-b)<5))continue;
   if(tree&&markets.some(o=>abs(o.a-a)<14&&abs(o.b-b)<14||abs(o.a+28*o.side-a)<7&&abs(o.b+18-b)<7))continue;
   if(tree&&groves.some(o=>abs(o.b-b)<9&&abs(o.a-a)<9))continue;
+  if(tree&&abs(a-skyLine(b))<5.5)continue;
   if(tree&&trailPlan.quests.some(q=>q.nodes.some(o=>abs(o.b-b)<5&&abs(o.a-a)<5)))continue;
   if(!tree&&b>=10840&&q>.11)continue;
   if(!tree&&l<.94&&q>.074)continue;
@@ -3966,6 +4042,16 @@ function scatter(){
   if(item.taken||abs(item.b-cz)>45)continue;
   const p=point(item.a,item.b,ground(item.a,item.b));
   if(p[3]>1.35&&p[3]<45&&abs(p[0]-W/2)<W/2+p[2])insert(p,7,item)
+ }
+ if(pivot.fly>0){
+  for(let i=regionIndex(cz-95);i<=min(gates.length-1,regionIndex(cz+95));i++){
+   const mask=garden.sky[i];
+   for(const item of trailPlan.sky[i]){
+    if(mask&(1<<item.j)||abs(item.b-cz)>95)continue;
+    const p=point(item.a,item.b,ground(item.a,item.b)+3.65+.12*sin(t*2+item.j));
+    if(p[3]>1.6&&p[3]<92&&abs(p[0]-W/2)<W*.54+2*p[2])insert(p,16,item)
+   }
+  }
  }
  for(let item of loot){
  if(item.taken||abs(item.b-cz)>92)continue;
@@ -4229,6 +4315,7 @@ function field(){
    let trim=o.type!==2&&ridge<w-2&&ridge<H;
    if(trim){g.save();g.beginPath();g.rect(0,0,W,max(0,ridge+1));g.clip()}
    if(!o.type)plantArt(o,o.dist);
+   else if(o.type===16)skyTreasure(u,w,k,o.q);
    else if(o.type===15)questArt(u,w,k,o.q);
    else if(o.type===14)pastimeArt(u,w,k,o.q);
    else if(o.type===13)encounter(u,w,k,o.q);
@@ -4445,6 +4532,62 @@ function arch(k,i){
   if(i===level)poly('#fff6bf',u-.29*q,w,u,w-3*q,u+.29*q,w,u,w+.9*q)
  }
 }
+function skyTreasure(u,w,k,o){
+ const time=prefs.calm?0:t,phase=time*2.1+o.j,kind=o.type;
+ const accent=['#94eeff','#ff98bd','#ffcc51','#ffe8a3','#ffc651','#fff09a'][kind];
+ const rim='#fff8ce',amber='#ed9a2b',dark='#854728';
+ g.save();g.translate(u,w);g.scale(k,k);g.globalAlpha*=smooth01(pivot.fly)*smooth01((F/k-3.2)/3.4);
+ glow(0,0,kind===5?3.6:1.55,accent+'b8');
+ function star(a,b,r){
+  poly(rim,a,b-r,a+r*.19,b-r*.18,a+r,b,a+r*.19,b+r*.18,a,b+r,a-r*.19,b+r*.18,a-r,b,a-r*.19,b-r*.18)
+ }
+ if(kind<3){
+  const q=.55+.45*abs(cos(phase));
+  g.save();g.scale(q,1);
+  oval(['#346097','#983963','#ab581a'][kind],.053,.035,.44);
+  oval(rim,0,0,.436);oval(accent,0,0,.389);oval(['#245889','#982d60','#bf5f0e'][kind],0,0,.304);
+  if(kind===0){oval(rim,-.038,0,.216);oval('#245889',.049,-.05,.192);star(.14,.085,.071)}
+  if(kind===1){for(let j=0;j<5;j++)oval('#ffd4e7',.135*cos(j*tau/5),.135*sin(j*tau/5),.109,.066,j*tau/5);oval(rim,0,0,.07)}
+  if(kind===2){for(let j=0;j<8;j++)oval(rim,.2*cos(j*PI/4),.2*sin(j*PI/4),.06,.026,j*PI/4);oval('#fff79b',0,0,.116)}
+  g.restore()
+ }else if(kind===3){
+  g.rotate(.49+.13*sin(phase));
+  poly(dark,-.03,.68,.01,-.61,.04,.63);
+  for(let j=0;j<6;j++)for(let s of [-1,1]){
+   let y=.41-j*.146,d=s*(.14+.12*sin(j*.65));
+   poly(s>0?amber:'#ffe267',0,y,d,y-.19,d*.9,y-.36,0,y-.15);
+   poly(rim,0,y,d,y-.19,0,y-.036)
+  }
+ }else if(kind===4){
+  for(let s of [-1,1]){
+   g.save();g.translate(s*.115,s*.21);g.rotate(-.26*s);
+   poly(dark,-.5,.16,-.39,-.16,.39,-.16,.5,.16,.36,.25,-.45,.25);
+   poly(amber,-.5,.14,-.38,-.16,.38,-.16,.5,.14);
+   poly('#ffe677',-.37,-.16,-.22,-.26,.49,-.26,.38,-.16);
+   poly(rim,-.25,-.16,-.11,-.16,-.22,.14,-.36,.14);g.restore()
+  }
+ }else{
+  const jewel=['#dc6065','#28bb99','#7358bb','#36abde'][o.region];
+  for(let s of [-1,1]){
+   g.save();g.scale(s,1);g.translate(.43,-.27);g.rotate(.09*sin(phase));
+   for(let j=0;j<4;j++){
+    const h=.19*j,l=.94-.134*j;
+    poly(amber,0,h-.2,l,-.62+h,l-.13,h-.29,.07,h+.026);
+    poly(rim,0,h-.2,l,-.62+h,l-.14,h-.33,0,h-.048)
+   }
+   g.restore()
+  }
+  poly(dark,-.54,.82,-.4,.59,-.16,.51,-.1,.15,.1,.15,.16,.51,.4,.59,.54,.82);
+  poly(amber,-.44,.7,-.27,.56,-.086,.45,-.08,.14,.08,.14,.086,.45,.27,.56,.44,.7);
+  oval(rim,0,.68,.453,.082);oval(dark,0,.78,.48,.076);
+  poly(amber,-.62,-.61,.62,-.61,.49,-.09,.27,.16,0,.28,-.27,.16,-.49,-.09);
+  poly('#ffe67b',-.54,-.58,.13,-.58,.02,.18,-.26,.065,-.46,-.13);
+  oval(rim,0,-.61,.66,.145);oval(dark,0,-.61,.56,.084);
+  oval(rim,0,-.2,.215);oval(jewel,0,-.2,.167);star(0,-.2,.128);
+  for(let j=0;j<12;j++){const a=j*tau/12+time*.55;star(1.43*cos(a),1.23*sin(a),.072+.035*cos(3*a))}
+ }
+ star(.29,-.32,.11+.056*sin(phase));g.restore()
+}
 function treasure(u,w,k,item){
  g.save();g.translate(u,w);g.scale(k,k);
  let phase=t*2.6+item.b,bar=item.bar;
@@ -4455,11 +4598,15 @@ function treasure(u,w,k,item){
  poly('#ffd249',-.51,.16,-.37,-.16,.24,-.16,.34,.16);
  poly('#fff5a4',-.37,-.16,-.21,-.27,.39,-.27,.24,-.16);
  poly('#eb8a19',.24,-.16,.39,-.27,.54,.14,.34,.16);
- poly('#fff9c1',-.28,-.13,-.14,-.13,-.25,.14,-.39,.14)
+ poly('#fff9c1',-.28,-.13,-.14,-.13,-.25,.14,-.39,.14);
+ if(item.bonus){oval('#a6521d',.09,0,.113,.107);poly('#ffeb80',.09,-.092,.155,0,.09,.092,.025,0)}
  }else{
  let a=.25+.75*abs(cos(phase));
  oval('#be6415',.035,.014,.29*a,.314);oval('#fff399',0,0,.29*a,.31);oval('#e48c14',0,0,.244*a,.26);oval('#ffc330',0,.016,.215*a,.225);
- poly('#fffbc8',0,-.17,.105*a,0,0,.17,-.105*a,0)
+ if(item.bonus){
+  for(let j=0;j<6;j++)oval('#fffbc8',.135*a*cos(j*PI/3),.135*sin(j*PI/3),.044*a,.044);
+  oval('#fffbc8',0,0,.066*a,.066)
+ }else poly('#fffbc8',0,-.17,.105*a,0,0,.17,-.105*a,0)
  }
  let s=.1+.08*sin(phase);
  poly('#fff',.18,-.29-s,.21,-.29,.18,-.29+s,.15,-.29);
@@ -4555,12 +4702,12 @@ function onFoot(){
  const blend=smooth01(activity?.weight||0),id=activity?.kind,rest=id===-1?blend:0,fly=smooth01(pivot.fly||0);
  const beat=activity&&id>=0?PI*(activity.beat-1+clamp(1-(activity.next-activity.time)/activity.interval)) + PI/2:0;
  const mix=(a,b,f)=>a+(b-a)*f;
- const base=ground(x,z),[u,w,k]=point(x,z,base),run=clamp(abs(v)/3),air=clamp(lift*5);
+ const base=ground(x,z),[u,w,k]=point(x,z,base),run=clamp(abs(v)/3)*(1-fly),air=clamp(lift*5);
  const gait=clamp(abs(v)/7),contact=clamp(.91/max(.001,cycle(v,-1)),0,.61);
  const land=clamp(garden.land/.29),settle=prefs.calm?0:.072*sin(PI*land)*land;
  const turning=pivot.weight*(1-smooth01(abs(v)/1.35))*(1-air)*(task||activity||climb?0:1);
  const swivel=turning*sin(pivot.phase),shift=.023*swivel;
- const bob=run*(.015-(.022+.019*gait)*cos(2*stride-tau*contact))*(1-air)+.009*sin(t*2.2)-settle+.013*turning*sin(2*pivot.phase),lean=bank*.105*run;
+ const bob=run*(.015-(.022+.019*gait)*cos(2*stride-tau*contact))*(1-air)+.009*sin(t*2.2)-settle+.013*turning*sin(2*pivot.phase),lean=bank*.105*(run+fly);
 
  glow(u,w-(lift+.95)*k,k*(.62+light*.91),'rgba(255,218,115,'+(.18+light*.23)+')');
  g.save();g.translate(u,w-lift*k);g.scale(k,k);
@@ -4589,14 +4736,14 @@ function onFoot(){
   g.scale(blend,blend);instrument(id,beat);g.restore()
  }
  for(let side of [-1,1]){
- let phase=stride+(side<0?PI:0),[reach,rise,arc]=tread(phase,v,-1);
+ let phase=stride+(side<0?PI:0),[reach,rise,arc]=fly===1?[0,0,0]:tread(phase,v,-1);
  let swing=-.105*side*swivel+(reach*1.52+.26*sin(phase+PI*(.5-contact))*run)*(1-air)+air*side*.67;
  // Transfer the weight before each pivot step. No horizontal travel.
  const step=turning*max(0,side*cos(pivot.phase))**2;
  let footH=.074+rise*(1-air)+air*(.34-side*.14)+.061*step;
  let depth=reach*(1-air)+air*(side*.28-.13)-side*.057*swivel,root=side*twist;
- footH=mix(footH,.17+.055*side*sin(t*2),fly);
- depth=mix(mix(depth,-.39+.07*side,fly),.52,rest);
+ footH=mix(footH,hip-.857,fly);
+ depth=mix(mix(depth,-.25,fly),.52,rest);
  // Limit reach when the foot meets the ground and keep the ankle soft.
  const limit=Math.sqrt(max(.001,.931**2-(hip-footH)**2));
  depth=root+clamp(depth-root,-limit,limit);
@@ -4608,7 +4755,15 @@ function onFoot(){
   knee=joint(side,.123+.21*rest,mix(hip-dy*.5+dz*kneeFlex,.45,rest),mix(root+dz*.5+dy*kneeFlex,.32,rest));
   ankle=joint(side,.116-.05*rest,footH,depth);toe=joint(side,.116-.114*rest,footH-.03,depth+.107)
  }
- let dist=side*.116*sin(orbit)+depth*cos(orbit);
+ // In flight both legs trail together. Blend the full projected pose so
+ // the planted toe angle and running knee swing cannot leak into the glide.
+ if(fly){
+  const settle=(jointNow,target)=>jointNow.map((p,i)=>mix(p,target[i],fly));
+  knee=settle(knee,joint(side,.078,hip-.436,-.084));
+  ankle=settle(ankle,joint(side,.048,hip-.857,-.25));
+  toe=settle(toe,joint(side,.048,hip-.97,-.30))
+ }
+ let dist=side*mix(.116,.048,fly)*sin(orbit)+depth*cos(orbit);
  legs.push({swing:dist,draw:()=>{
  let col=food.power?food.body:'#fff7cd';
  bone(joint(side,.106,hip,root),knee,.102,.069,col);
@@ -4756,7 +4911,7 @@ function startPainter(){
  if(!window.Worker||!window.OffscreenCanvas)return;
  let url;
  try{
- const funcs=[questArt,pastimeArt,chapterLife,encounter,regionIndex,onFoot,water,foodLight,heart,cloudLight,rainfall,fieldArt,ripples,growTree,rod,lifeCell,scatterLife,drawLife,booth,glass,dish,instrument,stationArt,company,cycle,tread,smooth01,path,poly,oval,glow,grad,point,sky,sprite,scaledSprite,flora,scatter,plantArt,terrain,field,token,groveArt,arch,treasure,visitor,mountSurface,caravan,critter,shrine,landmark,weather,runner,paintWorld];
+ const funcs=[skyLine,skyTreasure,questArt,pastimeArt,chapterLife,encounter,regionIndex,onFoot,water,foodLight,heart,cloudLight,rainfall,fieldArt,ripples,growTree,rod,lifeCell,scatterLife,drawLife,booth,glass,dish,instrument,stationArt,company,cycle,tread,smooth01,path,poly,oval,glow,grad,point,sky,sprite,scaledSprite,flora,scatter,plantArt,terrain,field,token,groveArt,arch,treasure,visitor,mountSurface,caravan,critter,shrine,landmark,weather,runner,paintWorld];
  const src=`
  const {sin,cos,floor,abs,min,max,hypot,PI,atan2,exp}=Math,tau=2*PI;
  const rnd=${rnd},clamp=${clamp},wrap=${wrap},ground=${ground},winding=${winding},worldAt=${worldAt},brightness=${brightness};
@@ -4802,7 +4957,7 @@ function startPainter(){
 }
 function paint(){
  if(!painter){paintWorld();paintCount++;return}
- let pose={pivot:{...pivot},skyState:{...skyState},garden:{trust:garden.trust,steps:garden.steps,bits:garden.bits,flourish:garden.flourish,land:garden.land,food:garden.food,full:garden.full,badges:garden.badges,pulse:garden.pulse,trees:garden.trees.filter(o=>abs(o.b-z)<86&&abs(o.a-x)<86)},task,villageSeed,bonus:caches.map(o=>o.taken),W,H,baseF,detail,orbit,pitch,range,x,z,yaw,v,lift,t,level,stride,bank,coins,gold,burst,tone,sprint,prefs,activity,climb,stations:stations.filter(o=>abs(o.b-z)<60),mounted,parked,found:keeps.map(o=>o.taken),taken:Uint8Array.from(loot,o=>+o.taken),met:people.map(o=>o.met),befriended:animals.reduce((bits,o)=>bits|(o.met<<o.i),0)};
+ let pose={pivot:{...pivot},skyState:{...skyState},garden:{sky:garden.sky,skyLight:garden.skyLight,trust:garden.trust,steps:garden.steps,bits:garden.bits,flourish:garden.flourish,land:garden.land,food:garden.food,full:garden.full,badges:garden.badges,pulse:garden.pulse,trees:garden.trees.filter(o=>abs(o.b-z)<86&&abs(o.a-x)<86)},task,villageSeed,bonus:caches.map(o=>o.taken),W,H,baseF,detail,orbit,pitch,range,x,z,yaw,v,lift,t,level,stride,bank,coins,gold,burst,tone,sprint,prefs,activity,climb,stations:stations.filter(o=>abs(o.b-z)<60),mounted,parked,found:keeps.map(o=>o.taken),taken:Uint8Array.from(loot,o=>+o.taken),met:people.map(o=>o.met),befriended:animals.reduce((bits,o)=>bits|(o.met<<o.i),0)};
  if(busy){pending=pose;return}
  busy=true;painter.postMessage(pose)
 }
