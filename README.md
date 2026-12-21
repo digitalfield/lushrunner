@@ -6,6 +6,12 @@ Follow a glowing traveller across 50 chapters, from the flower fields to the sno
 
 Open **index.html** in a modern browser. The page contains the game, graphics and audio. No build step or network connection is required. For local hosting, run `python3 -m http.server 8000 --bind 127.0.0.1` and visit http://127.0.0.1:8000/.
 
+The title screen fills the window. The first menu selection requests browser fullscreen where supported. Press F or use the corner icon to change display mode. If the browser declines, play continues in the window.
+
+Choose with the mouse, touch, or arrow keys and Enter. Escape returns from a submenu. Standard gamepads can use the D-pad or left stick and the bottom and right face buttons to select and go back in the title and pause menus. Gameplay uses keyboard and mouse or touch.
+
+**Continue journey** shows the autosaved chapter. **Load journey** lists the autosave and manual slots. **New journey** asks before replacing an autosave. During play, pause and choose **Save & title** to return to the opening landscape.
+
 Each new journey draws a different trail, with winding paths, hidden keepsakes and changing encounters. Saves remember the route. Earlier 25-chapter saves are mapped onto the longer world with their collected coins, gold, keepsakes and purchases. Trail shapes and local positions change.
 
 Progress lives in browser storage. Keep using the same browser and address to return to your saves.
