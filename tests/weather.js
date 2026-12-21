@@ -4,7 +4,7 @@ const wetKind=k=>k==='rain'||k==='storm';
 const schedules=new Set();
 for(let n=0;n<400;n++){
  const plan=forecast(Math.imul(n,0x9e3779b1));schedules.add(plan.join(','));
- assert.equal(plan.length,26);assert.equal(plan.filter(k=>k==='storm').length,1);
+ assert.equal(plan.length,51);assert.equal(plan.filter(k=>k==='storm').length,1);
  assert.equal(plan.filter(wetKind).length,3);assert(!plan.some((k,i)=>wetKind(k)&&wetKind(plan[i+1])));
  assert.equal(plan.filter(k=>k==="rain").length,2)
 }
@@ -50,7 +50,7 @@ for(let n=0;n<100;n++){
    level=o.j;x=gates[level-1][0];z=gates[level-1][1]+1;yaw=0;
    openBook();$('rainStop').onclick();
    assert.equal(route,o);assert(!roaming);
-   for(let k=0;k<1000&&auto;k++)update(.025);
+   for(let k=0;k<2500&&auto;k++)update(.025);
    assert(!route&&!auto&&nearShop===o);talk();assert(shop.branch);closeBook()
   }
  }

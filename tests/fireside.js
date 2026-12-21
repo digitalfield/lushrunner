@@ -12,6 +12,7 @@ for(const venue of taverns){
  assert.strictEqual(nearShop,venue);talk();assert.strictEqual(shop,venue);
  assert($('trade').hidden);assert(!$('byFire').hidden);closeBook()
 }
+init({routeKey:732});play();muted=true;
 for(const o of loot.slice(0,9)){x=o.a;z=o.b;gather()}
 x=taverns[0].a;z=taverns[0].b;proximity();talk();
 for(let i=0;i<3;i++){

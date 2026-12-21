@@ -1,12 +1,12 @@
 # LUSHRUNNER
 
-Follow a glowing traveller across 25 chapters, from the flower fields to the snow. Wander beyond the gates, grow a forest, fish at eight lakes or trade your catch for a meal.
+Follow a glowing traveller across 50 chapters, from the flower fields to the snow. Wander beyond the gates, grow a forest, fish at eight lakes or trade your catch for a meal.
 
 ## Play
 
 Open **index.html** in a modern browser. The page contains the game, graphics and audio. No build step or network connection is required. For local hosting, run `python3 -m http.server 8000 --bind 127.0.0.1` and visit http://127.0.0.1:8000/.
 
-Each new journey draws a different trail, with winding paths, hidden keepsakes and changing encounters. Saves remember the route. Older saves retain their original paths.
+Each new journey draws a different trail, with winding paths, hidden keepsakes and changing encounters. Saves remember the route. Earlier 25-chapter saves are mapped onto the longer world with their collected coins, gold, keepsakes and purchases. Trail shapes and local positions change.
 
 Progress lives in browser storage. Keep using the same browser and address to return to your saves.
 
@@ -24,6 +24,14 @@ Progress lives in browser storage. Keep using the same browser and address to re
 | Fullscreen, pause | F, Escape |
 
 On mobile, drag the left thumbstick to steer and walk or run. Swipe on the right to look around. Tap Sprint to toggle it, Jump to leap, and ◎ to centre the camera. Nearby actions appear within thumb reach. To return to drag-only camera controls on desktop, turn off **Free mouse orbit** in Settings.
+
+## The long trail
+
+The 50 arches span 20.04 km before bends and detours. Sprint along either lane for a speed boost. Release the steering keys near the centre of a lane for gentle steering assistance. Steer into the fork for bonus coins and gold. The full route has 2,050 coins, 200 gold bars and 150 keepsakes. Guided runs follow the main lane. Return for the other lane in free roam.
+
+From chapter 46, sprint on foot with at least four points of light (a coin is one point and a gold bar is five) to fly. Release Sprint to land. Dismount first. Flight is available during the story.
+
+The Guide tracks four favours. Plant three trees in the valley, water three flowers in the forest, catch three fish in the desert and perform eight beats on each of the three instruments in the snow. Each completed favour earns 12 coins and one gold bar. Use P to collect an instrument, then P away from a campfire to perform. Use I between performances to change instruments.
 
 ## Trail activities
 

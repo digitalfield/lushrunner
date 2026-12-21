@@ -6,15 +6,15 @@ for(let n=0;n<120;n++){
  layouts.add(gates.map(o=>o[0].toFixed(2)).join(','));
  for(let [i,[a,b]] of gates.entries()){
   assert(Math.abs(path(b)-a)<.001);
-  assert(loot.slice(9*i,9*i+9).filter(o=>o.bar).length===1);
+  assert(loot.slice(45*i,45*i+45).filter(o=>o.bar).length===4);
   if(i)assert.notEqual(trailPlan.zones[i].event,trailPlan.zones[i-1].event)
  }
  for(let o of [...detours,...keeps,...stations,...pools,...people,...animals,...loot])assert(water(o.a,o.b)>1.04,JSON.stringify([key,o]));
- for(let i=1;i<loot.length;i++)assert(loot[i].b-loot[i-1].b>2.9);
+ for(const lane of [true,false]){const run=loot.filter(o=>o.bonus===lane);for(let i=1;i<run.length;i++)assert(run[i].b-run[i-1].b>2.9)}
  if(n<12){
   init({villageSeed:key,routeKey:key});play();muted=true;auto=true;
-  for(let j=0;j<35000&&level<25;j++)update(.025);
-  assert.deepEqual([level,coins,gold],[25,200,25],'guided run '+key)
+  for(let j=0;j<180000&&level<50;j++)update(.025);
+  assert.deepEqual([level,loot.filter(o=>!o.bonus&&!o.taken).length],[50,0],'guided run '+key)
  }
 }
 assert.equal(layouts.size,120);
@@ -42,9 +42,9 @@ for(let n=1;n<=24;n++){
   assert(garden.bits[o.i]&(1<<o.j));
   if(n===1)paintWorld()
  }
- assert.equal(kinds.size,3);assert.equal(chapterCount(),25);
- const purse=balance();assert(purse>=50);checkpoint();restore(saved('auto'));
- assert.equal(chapterCount(),25);assert.equal(balance(),purse);
+ assert.equal(kinds.size,3);assert.equal(chapterCount(),50);
+ const purse=balance();assert(purse>=100);checkpoint();restore(saved('auto'));
+ assert.equal(chapterCount(),50);assert.equal(balance(),purse);
  for(const o of trailPlan.games)finishMarker(o);
  assert.equal(balance(),purse)
 }
