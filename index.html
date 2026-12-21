@@ -3464,7 +3464,7 @@ let ox,oy,prevX,prevY;
 c.onpointerleave=()=>edgeTurn=0;
 function resetView(){edgeTurn=orbit=pitch=0;range=6}
 function pan(dx,dy){
- orbit=wrap(orbit-dx*tau/max(320,innerWidth*.81));
+ orbit=wrap(orbit+dx*tau/max(320,innerWidth*.81));
  pitch=clamp(pitch+dy*3.6/innerHeight,-.98,3.3)
 }
 c.oncontextmenu=e=>e.preventDefault();
@@ -3474,6 +3474,7 @@ c.onpointerdown=e=>{
  if(mode!=='play')return;
  if(e.pointerType==='mouse'||e.pointerType==='touch'&&e.clientX>innerWidth*.55){
  if(grip!==null)return;
+ edgeTurn=0;
  c.setPointerCapture(grip=e.pointerId);prevX=e.clientX;prevY=e.clientY;c.style.cursor='grabbing';return
  }
  if(pointer!==null)return;
@@ -3482,11 +3483,11 @@ c.onpointerdown=e=>{
 c.onpointermove=e=>{
  if(mode!=='play'||passage)return;
  if(grip===null&&e.pointerType==='mouse'&&prefs.look&&!e.buttons){
-  edgeTurn=prefs.calm?0:clamp((12-e.clientX)/12)-clamp((e.clientX+12-innerWidth)/12);
+  edgeTurn=prefs.calm?0:clamp((e.clientX+12-innerWidth)/12)-clamp((12-e.clientX)/12);
   if(abs(e.movementX)<innerWidth*.26&&abs(e.movementY)<innerHeight*.35)pan(e.movementX*.94,e.movementY*.63);
   return
  }
- if(e.pointerId===grip){pan(e.clientX-prevX,e.clientY-prevY);prevX=e.clientX;prevY=e.clientY;return}
+ if(e.pointerId===grip){pan((e.clientX-prevX)*(e.pointerType==="mouse"?1:-1),e.clientY-prevY);prevX=e.clientX;prevY=e.clientY;return}
  if(pointer!==e.pointerId)return;let a=e.clientX-ox,b=oy-e.clientY,m=max(42,hypot(a,b));joy=[a/m,b/m];
  if(touch){const curve=n=>Math.sign(n)*clamp((abs(n)-.105)/.895);joy=[curve(joy[0]),curve(joy[1])]}$('knob').style.transform='translate('+joy[0]*30+'px,'+(-joy[1]*30)+'px)'
 };

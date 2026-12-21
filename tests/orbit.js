@@ -21,3 +21,25 @@ for(const kind of [-1,2,4,5]){
  }
  console.log('360 degree orbit passed for kind',kind)
 }
+
+// Positive yaw looks right. Preserve the existing touch drag direction.
+init();play();muted=true;prefs.look=true;prefs.calm=false;
+for(const direction of [-1,1]){
+ resetView();
+ const mouse={pointerType:'mouse',pointerId:1,buttons:0,clientX:500,clientY:260,movementX:direction*24,movementY:0};
+ c.onpointermove(mouse);
+ assert.equal(Math.sign(orbit),direction);assert.equal(pitch,0);
+ resetView();
+ c.onpointermove({...mouse,clientX:direction<0?0:innerWidth-1,movementX:0});
+ update(.02);assert.equal(Math.sign(orbit),direction);
+ for(const pointerType of ['mouse','touch']){
+  resetView();prefs.look=false;
+  const start={...mouse,pointerType,clientX:innerWidth*.7,buttons:1};
+  c.onpointerdown(start);
+  c.onpointermove({...start,clientX:start.clientX+direction*24,clientY:270});
+  assert.equal(Math.sign(orbit),pointerType==='mouse'?direction:-direction);
+  assert(pitch>0);c.onlostpointercapture(start)
+ }
+ prefs.look=true
+}
+console.log('Free mouse, edge turning, drag-only mode, vertical input and touch passed')
