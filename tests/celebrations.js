@@ -1,0 +1,21 @@
+init({routeKey:312,villageSeed:312});play();muted=true;
+assert(!html.includes('id="honour"'));
+chapterTime=0;garden.trees.push({a:x+4,b:z,growth:1});milestones();
+assert(garden.badges&1);assert.equal(pivot.spark.kind,'badge');
+const cup=trailPlan.sky[0][10];
+x=cup.a;z=cup.b;pivot.air=true;pivot.fly=1;lift=2.55;gather();
+assert.equal(trophies(),1);assert.equal(pivot.spark.kind,'cup');
+assert.equal($('flash').textContent,'');assert($('questHint').hidden);
+const earned=pivot.spark;celebrate('badge');gather();assert.equal(pivot.spark,earned);
+compassTime=2;gateArrow(.1);assert(!$('guide').hidden);
+for(let i=0;i<6;i++)update(.05);
+paintWorld();
+if(process.env.SHOTS)fs.writeFileSync('/tmp/cup.jpg',c.toBuffer('image/jpeg',91));
+let picture=c.toBuffer('image/png');delete pivot.spark;paintWorld();
+assert(!picture.equals(c.toBuffer('image/png')));
+pivot.spark=earned;prefs.calm=true;paintWorld();
+for(let i=0;i<32;i++)update(.05);
+assert(!pivot.spark);gather();assert(!pivot.spark);
+checkpoint();restore(saved('auto'));assert.equal(trophies(),1);assert(garden.badges&1);
+assert(!pivot.spark);
+console.log('Honours, cup priority, compass visibility, reduced motion, expiry and save persistence passed')
