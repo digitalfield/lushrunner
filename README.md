@@ -20,7 +20,10 @@ Progress lives in browser storage. Keep using the same browser and address to re
 | --- | --- |
 | Move and steer | W A S D or arrow keys |
 | Walk, sprint, jump | Hold X, hold Left Shift, J |
-| Take off or land on foot | Tap Space |
+| Take off or land | Tap Space |
+| Perform a barrel roll, loop or twirl in turn | J during flight |
+| Choose the next sky creature while flying solo | Q |
+| Call or release the selected creature | R during flight |
 | Show or put away a keepsake, cycle items | V, Shift + V |
 | Look around | Move the mouse, scroll to zoom, C to centre |
 | Open the Wayside Guide | B |
@@ -74,11 +77,19 @@ The Guide tracks four favours. Plant three trees in the valley, water three flow
 
 Follow the floating diamonds. Step on three musical stones, water three flower beds or send a paper lantern into the sky. Use T or the nearby touch button for flowers and lanterns. You can return at any time. Completing an activity adds two coins to your purse once per chapter. The Guide shows how many you have finished.
 
+## Sky riders and 3D scenery
+
+After take-off, choose a jade dragon, sun falcon or moonray. On touch devices use **Next creature**, **Ride** and the named trick button. Release your mount to change creatures. Tricks work solo or mounted. A saved flight remembers the creature. Landing releases it.
+
+Footprints follow your stride in the forest, on wet valley ground, on desert sand and in snow. They fade after 21 seconds of movement time. The renderer projects local geometry into the terrain camera, with textured foliage and lighter distant models. For slower devices leave Adaptive detail enabled, or turn off **3D scenery** to use the Classic scenery renderer. Flight controls and footprints work with both.
+
+The previous version is archived on the [pre-3D branch](https://github.com/digitalfield/lushrunner/tree/backup/pre-3d-20261226).
+
 ## Weather on the trail
 
 Each new journey has a different forecast that follows the landscape, including in free roam. Two chapters have rain and one has a storm. Other chapters can bring mist, amber haze or snow. The forecast is saved with your progress.
 
-- Each chapter with rain or a storm has a teal striped Rain Shop with a food sign beside the trail. Press B or tap Guide, select Walk to Rain Shop, then press E or tap Rain Shop at the counter. Buy food or trade your fish there.
+- Each rainy or stormy chapter has its own named stall. Press B or tap Guide, follow the named route, then press E or tap the stall name to buy food or trade fish. The names stay with your journey.
 - The single warm light at the heart brightens with food, discoveries, coins and chapter progress.
 - In Settings, Reduced motion removes storm flashes. Turning off Weather and particles clears the skies.
 
